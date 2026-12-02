@@ -1,0 +1,13 @@
+{
+  "terminal_path": "C:\\MT5-SQUAD\\terminal64.exe",
+  "run_dir": "C:\\MT5-SQUAD\\squad_run",
+  "symbols": ["EURUSD", "GBPUSD", "USDCAD"],
+  "suffix": "m",
+  "daily_order_cap": 10,
+  "balance_cap_usd": 1000.0,
+  "approver_key_id": "PUT_THE_16_HEX_KEY_ID_HERE",
+  "poll_seconds": 30.0,
+  "min_balance_usd": 10.0,
+  "base_risk_frac": 0.005,
+  "aggregator_arm": "phi41"
+}
