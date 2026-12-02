@@ -1,0 +1,472 @@
+{
+ "study_id": "v2-round2-2026-12-02",
+ "strategy_id": "round2_fx_xsmom",
+ "params": {
+  "family": "M2",
+  "cost": "base",
+  "card": "v2_round2_2026-12-02.md",
+  "span": [
+   "2018-07-03",
+   "2024-12-31"
+  ]
+ },
+ "instruments": [
+  "AUDUSD",
+  "EURJPY",
+  "EURUSD",
+  "GBPJPY",
+  "GBPUSD",
+  "NZDUSD",
+  "USDCAD",
+  "USDCHF",
+  "XAUUSD"
+ ],
+ "timeframe": "D1",
+ "n_trials_study": 2,
+ "n_trials_all": 2,
+ "n_trades": 637,
+ "gross_mean_R": -0.0191963754322214,
+ "net_mean_R": -0.08321964555440943,
+ "net_ci": [
+  -0.189879738112575,
+  0.01909542707307687
+ ],
+ "gross_ci": [
+  -0.13017038195336958,
+  0.08882107388621105
+ ],
+ "sd_R": 1.1324241420731374,
+ "t_stat": -1.8547546066629885,
+ "hit_rate": 0.37362637362637363,
+ "breakeven_win_rate_net": 0.4198513191771859,
+ "breakeven_win_rate_gross": 0.39831847611012094,
+ "avg_win_R": 1.0444526653657535,
+ "avg_loss_R": 0.75586628715591,
+ "profit_factor": 0.8242289193362063,
+ "max_dd_R": 57.295365081750276,
+ "max_dd_usd": 5174.538799542813,
+ "years_positive": 2,
+ "years_total": 8,
+ "cost_R_per_trade": {
+  "spread": 0.00994910873014758,
+  "slippage": 0.0031285729667387906,
+  "swap": 0.050945588425301676,
+  "commission": 0.0,
+  "total": 0.06402327012218804
+ },
+ "cost_usd_total": {
+  "spread": 590.4906924889151,
+  "slippage": 185.27794611180707,
+  "swap": 2929.750661718399,
+  "commission": 0.0
+ },
+ "refusals": {},
+ "deflated_sharpe": {
+  "dsr": 0.06005793422062089,
+  "n_trials": 1,
+  "var_sharpe": 0.0004210526315789474,
+  "sharpe_per_obs": -0.03386530165267409,
+  "note": "var(Sharpe) across trials unavailable: used 1/n_obs floor; no earlier trial shares this group (timeframe, universe, span, cost contract)",
+  "scope": "group",
+  "programme": {
+   "dsr": 0.003974704988495756,
+   "n_trials": 2,
+   "var_sharpe": 0.0021269496581948393
+  }
+ },
+ "pbo": {
+  "pbo": NaN,
+  "n_configs": 1,
+  "note": "need at least 2 configurations"
+ },
+ "gate": {
+  "passed": true,
+  "summary": "[AUDUSD] GATE PASS: 187 cuts x 2 probes, 111 orders on the full series, byte-identical (sha256 c9104040017c); 90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)\n  [EURJPY] GATE PASS: 188 cuts x 2 probes, 90 orders on the full series, byte-identical (sha256 0ddd9a440aec); all 90 order bars anchored (exhaustive for leaks that change an order the full run issues)\n  [EURUSD] GATE PASS: 160 cuts x 2 probes, 76 orders on the full series, byte-identical (sha256 a317db3137f8); all 76 order bars anchored (exhaustive for leaks that change an order the full run issues)\n  [GBPJPY] GATE PASS: 187 cuts x 2 probes, 117 orders on the full series, byte-identical (sha256 1f1e861309ad); 90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)\n  [GBPUSD] GATE PASS: 187 cuts x 2 probes, 99 orders on the full series, byte-identical (sha256 1664614c6ff3); 90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)\n  [NZDUSD] GATE PASS: 188 cuts x 2 probes, 119 orders on the full series, byte-identical (sha256 7832e976c2d2); 90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)\n  [USDCAD] GATE PASS: 187 cuts x 2 probes, 144 orders on the full series, byte-identical (sha256 f8acb45b4acb); 90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)\n  [USDCHF] GATE PASS: 186 cuts x 2 probes, 145 orders on the full series, byte-identical (sha256 27807942380b); 90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)\n  [XAUUSD] GATE PASS: 186 cuts x 2 probes, 138 orders on the full series, byte-identical (sha256 5f0cc331bf04); 90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)",
+  "per_symbol": {
+   "AUDUSD": {
+    "passed": true,
+    "status": "pass",
+    "n_cuts": 187,
+    "n_orders_full": 111,
+    "n_divergent": 0,
+    "full_orders_sha256": "c9104040017cc07054dd52eacc1d5b2fdefffe55856c9787bab7b714f02eb477",
+    "modes": [
+     "prefix",
+     "perturb"
+    ],
+    "symbol": "AUDUSD",
+    "n_anchored_orders": 90,
+    "exhaustive": false,
+    "detectable_leak_rate_99": 0.049881492681856265,
+    "target_leak_rate": 0.05,
+    "power_statement": "90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)",
+    "first_divergence": null
+   },
+   "EURJPY": {
+    "passed": true,
+    "status": "pass",
+    "n_cuts": 188,
+    "n_orders_full": 90,
+    "n_divergent": 0,
+    "full_orders_sha256": "0ddd9a440aeca30888d157831b04c9a7836d38f117bf965f9fce20a877360020",
+    "modes": [
+     "prefix",
+     "perturb"
+    ],
+    "symbol": "EURJPY",
+    "n_anchored_orders": 90,
+    "exhaustive": true,
+    "detectable_leak_rate_99": 0.049881492681856265,
+    "target_leak_rate": 0.05,
+    "power_statement": "all 90 order bars anchored (exhaustive for leaks that change an order the full run issues)",
+    "first_divergence": null
+   },
+   "EURUSD": {
+    "passed": true,
+    "status": "pass",
+    "n_cuts": 160,
+    "n_orders_full": 76,
+    "n_divergent": 0,
+    "full_orders_sha256": "a317db3137f8b189f7ffe0da39138938a74f129d43cda94c501d5f10a947cad5",
+    "modes": [
+     "prefix",
+     "perturb"
+    ],
+    "symbol": "EURUSD",
+    "n_anchored_orders": 76,
+    "exhaustive": true,
+    "detectable_leak_rate_99": 0.058795032731933206,
+    "target_leak_rate": 0.05,
+    "power_statement": "all 76 order bars anchored (exhaustive for leaks that change an order the full run issues)",
+    "first_divergence": null
+   },
+   "GBPJPY": {
+    "passed": true,
+    "status": "pass",
+    "n_cuts": 187,
+    "n_orders_full": 117,
+    "n_divergent": 0,
+    "full_orders_sha256": "1f1e861309adc39f9715cc3086c08407676aaf20e072e6df9c56c88ce1c07338",
+    "modes": [
+     "prefix",
+     "perturb"
+    ],
+    "symbol": "GBPJPY",
+    "n_anchored_orders": 90,
+    "exhaustive": false,
+    "detectable_leak_rate_99": 0.049881492681856265,
+    "target_leak_rate": 0.05,
+    "power_statement": "90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)",
+    "first_divergence": null
+   },
+   "GBPUSD": {
+    "passed": true,
+    "status": "pass",
+    "n_cuts": 187,
+    "n_orders_full": 99,
+    "n_divergent": 0,
+    "full_orders_sha256": "1664614c6ff3ee13af8906de0317ca35b53645d0d0a7476b3412fbc8e428cc06",
+    "modes": [
+     "prefix",
+     "perturb"
+    ],
+    "symbol": "GBPUSD",
+    "n_anchored_orders": 90,
+    "exhaustive": false,
+    "detectable_leak_rate_99": 0.049881492681856265,
+    "target_leak_rate": 0.05,
+    "power_statement": "90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)",
+    "first_divergence": null
+   },
+   "NZDUSD": {
+    "passed": true,
+    "status": "pass",
+    "n_cuts": 188,
+    "n_orders_full": 119,
+    "n_divergent": 0,
+    "full_orders_sha256": "7832e976c2d2ff022c1bf693b02c297572bbcf7928b758818e7ed872c0a1e18f",
+    "modes": [
+     "prefix",
+     "perturb"
+    ],
+    "symbol": "NZDUSD",
+    "n_anchored_orders": 90,
+    "exhaustive": false,
+    "detectable_leak_rate_99": 0.049881492681856265,
+    "target_leak_rate": 0.05,
+    "power_statement": "90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)",
+    "first_divergence": null
+   },
+   "USDCAD": {
+    "passed": true,
+    "status": "pass",
+    "n_cuts": 187,
+    "n_orders_full": 144,
+    "n_divergent": 0,
+    "full_orders_sha256": "f8acb45b4acbcf224fe91496dff45956a0093ee92c09982f37d44346f17da1ab",
+    "modes": [
+     "prefix",
+     "perturb"
+    ],
+    "symbol": "USDCAD",
+    "n_anchored_orders": 90,
+    "exhaustive": false,
+    "detectable_leak_rate_99": 0.049881492681856265,
+    "target_leak_rate": 0.05,
+    "power_statement": "90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)",
+    "first_divergence": null
+   },
+   "USDCHF": {
+    "passed": true,
+    "status": "pass",
+    "n_cuts": 186,
+    "n_orders_full": 145,
+    "n_divergent": 0,
+    "full_orders_sha256": "27807942380bc7f4b4fc9261c26a5afae35e9f3b3040508b2b75f9c3180354be",
+    "modes": [
+     "prefix",
+     "perturb"
+    ],
+    "symbol": "USDCHF",
+    "n_anchored_orders": 90,
+    "exhaustive": false,
+    "detectable_leak_rate_99": 0.049881492681856265,
+    "target_leak_rate": 0.05,
+    "power_statement": "90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)",
+    "first_divergence": null
+   },
+   "XAUUSD": {
+    "passed": true,
+    "status": "pass",
+    "n_cuts": 186,
+    "n_orders_full": 138,
+    "n_divergent": 0,
+    "full_orders_sha256": "5f0cc331bf04355d361b40b2a199495d22360e58f113f036037a536ba4531d28",
+    "modes": [
+     "prefix",
+     "perturb"
+    ],
+    "symbol": "XAUUSD",
+    "n_anchored_orders": 90,
+    "exhaustive": false,
+    "detectable_leak_rate_99": 0.049881492681856265,
+    "target_leak_rate": 0.05,
+    "power_statement": "90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)",
+    "first_divergence": null
+   }
+  }
+ },
+ "controls": [],
+ "cost_source": "cost table: EXNESS BAR SPREAD FIELD (a bar-level quote, not tick-level fills; slippage, swap and commission are still placeholders); source=spread_by_hour_round2.csv:median_by_utc_hour; Exness demo Standard bar spread field, true H1 2021-07 to 2024-12; stress x1; tables for AUDUSD,BTCUSDT,ETHUSDT,EURJPY,EURUSD,GBPJPY,GBPUSD,NZDUSD,USDCAD,USDCHF,USDJPY,XAGUSD,XAUUSD, any other symbol uses the placeholder profile",
+ "spans": [
+  {
+   "symbol": "AUDUSD",
+   "file": "AUDUSD_D1.parquet",
+   "sha256": "85f92fbb1a889f3ffb30b9ce75cd455735198dcbfee00c26b2c883bd0309a548",
+   "first": "2018-07-03T00:00:00+00:00",
+   "last": "2024-12-31T00:00:00+00:00",
+   "n_bars": 2027,
+   "timeframe": "D1",
+   "trust": "TRUSTED-WITH-CAVEAT",
+   "burnt_from": "2025-01-01",
+   "touched_burnt": false,
+   "loader_rules": {
+    "clip_from": "2026-08-04"
+   },
+   "discontinuity_bars": [],
+   "feed_mismatch": false
+  },
+  {
+   "symbol": "EURJPY",
+   "file": "EURJPY_D1.parquet",
+   "sha256": "4f7a51b88dae7e567f009fa74b489109f7fa47b077923a057d8cc00c1bac5331",
+   "first": "2018-07-03T00:00:00+00:00",
+   "last": "2024-12-31T00:00:00+00:00",
+   "n_bars": 2027,
+   "timeframe": "D1",
+   "trust": "TRUSTED-WITH-CAVEAT",
+   "burnt_from": null,
+   "touched_burnt": false,
+   "loader_rules": {
+    "clip_from": "2026-08-04"
+   },
+   "discontinuity_bars": [],
+   "feed_mismatch": false
+  },
+  {
+   "symbol": "EURUSD",
+   "file": "EURUSD_D1.parquet",
+   "sha256": "3b0f8ae7694c9527927324bddb668f1c7c37ca0ae400e6b058cbb93a98b501ce",
+   "first": "2018-07-03T00:00:00+00:00",
+   "last": "2024-12-31T00:00:00+00:00",
+   "n_bars": 2027,
+   "timeframe": "D1",
+   "trust": "TRUSTED-WITH-CAVEAT",
+   "burnt_from": "2025-01-01",
+   "touched_burnt": false,
+   "loader_rules": {
+    "clip_from": "2026-08-04"
+   },
+   "discontinuity_bars": [],
+   "feed_mismatch": false
+  },
+  {
+   "symbol": "GBPJPY",
+   "file": "GBPJPY_D1.parquet",
+   "sha256": "e5b424afe84db02e3cd6dc6e773d8225c4f527a6f90b3fae9f23b102b016a0c5",
+   "first": "2018-07-03T00:00:00+00:00",
+   "last": "2024-12-31T00:00:00+00:00",
+   "n_bars": 2029,
+   "timeframe": "D1",
+   "trust": "TRUSTED-WITH-CAVEAT",
+   "burnt_from": null,
+   "touched_burnt": false,
+   "loader_rules": {
+    "clip_from": "2026-08-04"
+   },
+   "discontinuity_bars": [],
+   "feed_mismatch": false
+  },
+  {
+   "symbol": "GBPUSD",
+   "file": "GBPUSD_D1.parquet",
+   "sha256": "3d438fcfa8561d50de2ef24ca2f8563f49d86c8554c20e56f9265d090a2cc460",
+   "first": "2018-07-03T00:00:00+00:00",
+   "last": "2024-12-31T00:00:00+00:00",
+   "n_bars": 2027,
+   "timeframe": "D1",
+   "trust": "TRUSTED-WITH-CAVEAT",
+   "burnt_from": "2025-01-01",
+   "touched_burnt": false,
+   "loader_rules": {
+    "clip_from": "2026-08-04"
+   },
+   "discontinuity_bars": [],
+   "feed_mismatch": false
+  },
+  {
+   "symbol": "NZDUSD",
+   "file": "NZDUSD_D1.parquet",
+   "sha256": "d8ced6b7d53abe1e3a2cb1a99e7241e4af6a7d35fcffd629a7278cc944d224cf",
+   "first": "2018-07-03T00:00:00+00:00",
+   "last": "2024-12-31T00:00:00+00:00",
+   "n_bars": 2027,
+   "timeframe": "D1",
+   "trust": "TRUSTED-WITH-CAVEAT",
+   "burnt_from": "2025-01-01",
+   "touched_burnt": false,
+   "loader_rules": {
+    "clip_from": "2026-08-04"
+   },
+   "discontinuity_bars": [],
+   "feed_mismatch": false
+  },
+  {
+   "symbol": "USDCAD",
+   "file": "USDCAD_D1.parquet",
+   "sha256": "4fd6d54752bf3dc6899b391a070623b9408359c0e110776f077022e37375cd98",
+   "first": "2018-07-03T00:00:00+00:00",
+   "last": "2024-12-31T00:00:00+00:00",
+   "n_bars": 2027,
+   "timeframe": "D1",
+   "trust": "TRUSTED-WITH-CAVEAT",
+   "burnt_from": "2025-01-01",
+   "touched_burnt": false,
+   "loader_rules": {
+    "clip_from": "2026-08-04"
+   },
+   "discontinuity_bars": [],
+   "feed_mismatch": false
+  },
+  {
+   "symbol": "USDCHF",
+   "file": "USDCHF_D1.parquet",
+   "sha256": "3d06903959ed72c8e74feb1827c80db81b75385c12466f9a90a68b34801a1d1b",
+   "first": "2018-07-03T00:00:00+00:00",
+   "last": "2024-12-31T00:00:00+00:00",
+   "n_bars": 2027,
+   "timeframe": "D1",
+   "trust": "TRUSTED-WITH-CAVEAT",
+   "burnt_from": "2025-01-01",
+   "touched_burnt": false,
+   "loader_rules": {
+    "clip_from": "2026-08-04"
+   },
+   "discontinuity_bars": [],
+   "feed_mismatch": false
+  },
+  {
+   "symbol": "XAUUSD",
+   "file": "XAUUSD_D1.parquet",
+   "sha256": "9583ccc45b4392f19d1027a94bd0ecd118c79c5629ced90a87e75a23a9a80cae",
+   "first": "2018-07-03T00:00:00+00:00",
+   "last": "2024-12-31T00:00:00+00:00",
+   "n_bars": 2017,
+   "timeframe": "D1",
+   "trust": "TRUSTED-WITH-CAVEAT",
+   "burnt_from": null,
+   "touched_burnt": false,
+   "loader_rules": {
+    "clip_from": "2026-08-04"
+   },
+   "discontinuity_bars": [],
+   "feed_mismatch": false
+  }
+ ],
+ "touched_sealed": false,
+ "risk_usd": 100.0,
+ "per_symbol": {
+  "AUDUSD": {
+   "n": 66,
+   "net_mean_R": 0.028091630533670663,
+   "gross_mean_R": 0.06072825968978104
+  },
+  "EURJPY": {
+   "n": 59,
+   "net_mean_R": -0.27561564784553855,
+   "gross_mean_R": -0.24332074680927
+  },
+  "EURUSD": {
+   "n": 44,
+   "net_mean_R": 0.006502225139703072,
+   "gross_mean_R": 0.03389749053151508
+  },
+  "GBPJPY": {
+   "n": 74,
+   "net_mean_R": -0.01679107863919658,
+   "gross_mean_R": 0.04500083234749318
+  },
+  "GBPUSD": {
+   "n": 59,
+   "net_mean_R": 0.0101029770344977,
+   "gross_mean_R": 0.028193946389825163
+  },
+  "NZDUSD": {
+   "n": 72,
+   "net_mean_R": 0.077711476173582,
+   "gross_mean_R": 0.12091468886495206
+  },
+  "USDCAD": {
+   "n": 88,
+   "net_mean_R": -0.18123179746324267,
+   "gross_mean_R": -0.12604331909803926
+  },
+  "USDCHF": {
+   "n": 89,
+   "net_mean_R": -0.2403533111328252,
+   "gross_mean_R": -0.15048361447439132
+  },
+  "XAUUSD": {
+   "n": 86,
+   "net_mean_R": -0.07556576464287397,
+   "gross_mean_R": 0.08620662707403776
+  }
+ },
+ "net_mean_R_swap_lo": -0.08154452046915284,
+ "notes": [
+  "ledger seq 2, trial recorded; DSR and PBO use the trial count at this moment",
+  "DATA CAVEAT (TRUSTED-WITH-CAVEAT in data_trust.json, loader rules applied): AUDUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, NZDUSD, USDCAD, USDCHF, XAUUSD. Provenance: per each file's data_trust.json entry; personal research only.",
+  "SPREAD is the Exness bar spread field (median by UTC hour); slippage, swap and commission are placeholders: treat net R as indicative only",
+  "M2 base"
+ ]
+}

@@ -1,0 +1,55 @@
+==============================================================================
+REPORT  study=v2-round2-2026-12-02  strategy=round2_fx_xsmom  tf=D1
+params={"card": "v2_round2_2026-12-02.md", "cost": "base", "family": "M2", "span": ["2018-07-03", "2024-12-31"]}  instruments=AUDUSD,EURJPY,EURUSD,GBPJPY,GBPUSD,NZDUSD,USDCAD,USDCHF,XAUUSD
+------------------------------------------------------------------------------
+N TRIALS (this study) = 2   N TRIALS (whole ledger) = 2   N TRIALS (comparable group used for deflation) = 1
+[AUDUSD] GATE PASS: 187 cuts x 2 probes, 111 orders on the full series, byte-identical (sha256 c9104040017c); 90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)
+  [EURJPY] GATE PASS: 188 cuts x 2 probes, 90 orders on the full series, byte-identical (sha256 0ddd9a440aec); all 90 order bars anchored (exhaustive for leaks that change an order the full run issues)
+  [EURUSD] GATE PASS: 160 cuts x 2 probes, 76 orders on the full series, byte-identical (sha256 a317db3137f8); all 76 order bars anchored (exhaustive for leaks that change an order the full run issues)
+  [GBPJPY] GATE PASS: 187 cuts x 2 probes, 117 orders on the full series, byte-identical (sha256 1f1e861309ad); 90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)
+  [GBPUSD] GATE PASS: 187 cuts x 2 probes, 99 orders on the full series, byte-identical (sha256 1664614c6ff3); 90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)
+  [NZDUSD] GATE PASS: 188 cuts x 2 probes, 119 orders on the full series, byte-identical (sha256 7832e976c2d2); 90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)
+  [USDCAD] GATE PASS: 187 cuts x 2 probes, 144 orders on the full series, byte-identical (sha256 f8acb45b4acb); 90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)
+  [USDCHF] GATE PASS: 186 cuts x 2 probes, 145 orders on the full series, byte-identical (sha256 27807942380b); 90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)
+  [XAUUSD] GATE PASS: 186 cuts x 2 probes, 138 orders on the full series, byte-identical (sha256 5f0cc331bf04); 90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)
+sealed bars touched: no
+  data AUDUSD: 2018-07-03 to 2024-12-31 (2027 bars, sha256 85f92fbb1a)
+  data EURJPY: 2018-07-03 to 2024-12-31 (2027 bars, sha256 4f7a51b88d)
+  data EURUSD: 2018-07-03 to 2024-12-31 (2027 bars, sha256 3b0f8ae769)
+  data GBPJPY: 2018-07-03 to 2024-12-31 (2029 bars, sha256 e5b424afe8)
+  data GBPUSD: 2018-07-03 to 2024-12-31 (2027 bars, sha256 3d438fcfa8)
+  data NZDUSD: 2018-07-03 to 2024-12-31 (2027 bars, sha256 d8ced6b7d5)
+  data USDCAD: 2018-07-03 to 2024-12-31 (2027 bars, sha256 4fd6d54752)
+  data USDCHF: 2018-07-03 to 2024-12-31 (2027 bars, sha256 3d06903959)
+  data XAUUSD: 2018-07-03 to 2024-12-31 (2017 bars, sha256 9583ccc45b)
+cost table: EXNESS BAR SPREAD FIELD (a bar-level quote, not tick-level fills; slippage, swap and commission are still placeholders); source=spread_by_hour_round2.csv:median_by_utc_hour; Exness demo Standard bar spread field, true H1 2021-07 to 2024-12; stress x1; tables for AUDUSD,BTCUSDT,ETHUSDT,EURJPY,EURUSD,GBPJPY,GBPUSD,NZDUSD,USDCAD,USDCHF,USDJPY,XAGUSD,XAUUSD, any other symbol uses the placeholder profile
+------------------------------------------------------------------------------
+trades: 637   risk per trade: 100 USD   refused: none
+GROSS mean R -0.019  [-0.130, 0.089] (95% block bootstrap)
+NET   mean R -0.083  [-0.190, 0.019]   sd 1.132   t -1.85
+swap timing bound: net mean R -0.083 with in-bar exits at bar close; -0.082 with them at bar open (true value lies between)
+cost per trade in R: spread 0.010  slippage 0.003  swap 0.051  commission 0.000  total 0.064
+cost in USD (sum): spread 590.49  slippage 185.28  swap 2929.75  commission 0.00
+hit rate 37.4%   break-even win rate: gross 39.8%  net of costs 42.0%   avg win 1.044 R  avg loss 0.756 R  PF 0.82
+max drawdown (closed trades): 57.30 R = 5174.54 USD   years positive: 2 of 8
+deflated Sharpe, comparable trials only (same timeframe, universe, span, cost contract; N=1): 0.060   per-day Sharpe -0.0339   var across trials 0.000421   [var(Sharpe) across trials unavailable: used 1/n_obs floor; no earlier trial shares this group (timeframe, universe, span, cost contract)]
+  sensitivity, whole programme pooled (N=2, not comparable trials): 0.004
+probability of backtest overfitting: n/a over 1 configurations [need at least 2 configurations]
+------------------------------------------------------------------------------
+controls (mean net R over runs [2.5%, 97.5%]; p_ge = share of runs >= strategy)
+  (not run)
+------------------------------------------------------------------------------
+  AUDUSD: n 66  net mean R 0.028  gross 0.061
+  EURJPY: n 59  net mean R -0.276  gross -0.243
+  EURUSD: n 44  net mean R 0.007  gross 0.034
+  GBPJPY: n 74  net mean R -0.017  gross 0.045
+  GBPUSD: n 59  net mean R 0.010  gross 0.028
+  NZDUSD: n 72  net mean R 0.078  gross 0.121
+  USDCAD: n 88  net mean R -0.181  gross -0.126
+  USDCHF: n 89  net mean R -0.240  gross -0.150
+  XAUUSD: n 86  net mean R -0.076  gross 0.086
+note: ledger seq 2, trial recorded; DSR and PBO use the trial count at this moment
+note: DATA CAVEAT (TRUSTED-WITH-CAVEAT in data_trust.json, loader rules applied): AUDUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, NZDUSD, USDCAD, USDCHF, XAUUSD. Provenance: per each file's data_trust.json entry; personal research only.
+note: SPREAD is the Exness bar spread field (median by UTC hour); slippage, swap and commission are placeholders: treat net R as indicative only
+note: M2 base
+==============================================================================

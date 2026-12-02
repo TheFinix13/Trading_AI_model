@@ -1,0 +1,182 @@
+{
+ "study_id": "v2-round2-2026-12-02",
+ "strategy_id": "round2_crypto_tsmom",
+ "params": {
+  "family": "M1",
+  "cost": "stress2x",
+  "card": "v2_round2_2026-12-02.md",
+  "span": [
+   "2019-01-01",
+   "2024-12-31"
+  ]
+ },
+ "instruments": [
+  "BTCUSDT",
+  "ETHUSDT"
+ ],
+ "timeframe": "D1",
+ "n_trials_study": 3,
+ "n_trials_all": 3,
+ "n_trades": 121,
+ "gross_mean_R": 1.2662129555688026,
+ "net_mean_R": 0.9859034393534039,
+ "net_ci": [
+  -0.04815275804414061,
+  2.3362132665455784
+ ],
+ "gross_ci": [
+  0.06476218835780227,
+  2.659608940393287
+ ],
+ "sd_R": 7.384151793521388,
+ "t_stat": 1.4686775321171532,
+ "hit_rate": 0.36363636363636365,
+ "breakeven_win_rate_net": 0.16765144680368632,
+ "breakeven_win_rate_gross": 0.14414072742672845,
+ "avg_win_R": 4.187134982625618,
+ "avg_loss_R": 0.843371728230718,
+ "profit_factor": 2.8370035198118533,
+ "max_dd_R": 13.133796234717636,
+ "max_dd_usd": 1302.9829913095218,
+ "years_positive": 4,
+ "years_total": 7,
+ "cost_R_per_trade": {
+  "spread": 0.0307168266213259,
+  "slippage": 0.01868105400898164,
+  "swap": 0.23091163558509117,
+  "commission": 0.0,
+  "total": 0.28030951621539874
+ },
+ "cost_usd_total": {
+  "spread": 354.3950041666666,
+  "slippage": 211.30800000000002,
+  "swap": 2707.6357200000007,
+  "commission": 0.0
+ },
+ "refusals": {
+  "rejected_min_lot": 1
+ },
+ "deflated_sharpe": {
+  "dsr": 0.9992364771866984,
+  "n_trials": 1,
+  "var_sharpe": 0.00045599635202918376,
+  "sharpe_per_obs": 0.03085896080053397,
+  "note": "var(Sharpe) across trials unavailable: used 1/n_obs floor; no earlier trial shares this group (timeframe, universe, span, cost contract)",
+  "scope": "group",
+  "programme": {
+   "dsr": 0.4540035287061587,
+   "n_trials": 3,
+   "var_sharpe": 0.0014072295221842558
+  }
+ },
+ "pbo": {
+  "pbo": NaN,
+  "n_configs": 1,
+  "note": "need at least 2 configurations"
+ },
+ "gate": {
+  "passed": true,
+  "summary": "[BTCUSDT] GATE PASS: 138 cuts x 2 probes, 102 orders on the full series, byte-identical (sha256 65d2568b89fe); all 65 order bars anchored (exhaustive for leaks that change an order the full run issues)\n  [ETHUSDT] GATE PASS: 122 cuts x 2 probes, 90 orders on the full series, byte-identical (sha256 ff7594b032ca); all 57 order bars anchored (exhaustive for leaks that change an order the full run issues)",
+  "per_symbol": {
+   "BTCUSDT": {
+    "passed": true,
+    "status": "pass",
+    "n_cuts": 138,
+    "n_orders_full": 102,
+    "n_divergent": 0,
+    "full_orders_sha256": "65d2568b89fedb6679380f19925d33de614abb52d336e562d29a2767149f4788",
+    "modes": [
+     "prefix",
+     "perturb"
+    ],
+    "symbol": "BTCUSDT",
+    "n_anchored_orders": 65,
+    "exhaustive": true,
+    "detectable_leak_rate_99": 0.06839723418744781,
+    "target_leak_rate": 0.05,
+    "power_statement": "all 65 order bars anchored (exhaustive for leaks that change an order the full run issues)",
+    "first_divergence": null
+   },
+   "ETHUSDT": {
+    "passed": true,
+    "status": "pass",
+    "n_cuts": 122,
+    "n_orders_full": 90,
+    "n_divergent": 0,
+    "full_orders_sha256": "ff7594b032ca6f51fb53f0fed9ac12ba3b1cb7645880be6d603d182caea5c858",
+    "modes": [
+     "prefix",
+     "perturb"
+    ],
+    "symbol": "ETHUSDT",
+    "n_anchored_orders": 57,
+    "exhaustive": true,
+    "detectable_leak_rate_99": 0.07761489606415217,
+    "target_leak_rate": 0.05,
+    "power_statement": "all 57 order bars anchored (exhaustive for leaks that change an order the full run issues)",
+    "first_divergence": null
+   }
+  }
+ },
+ "controls": [],
+ "cost_source": "cost table: EXNESS BAR SPREAD FIELD (a bar-level quote, not tick-level fills; slippage, swap and commission are still placeholders); source=spread_by_hour_round2.csv:median_by_utc_hour; Exness demo Standard bar spread field, true H1 2021-07 to 2024-12; stress x2; tables for AUDUSD,BTCUSDT,ETHUSDT,EURJPY,EURUSD,GBPJPY,GBPUSD,NZDUSD,USDCAD,USDCHF,USDJPY,XAGUSD,XAUUSD, any other symbol uses the placeholder profile",
+ "spans": [
+  {
+   "symbol": "BTCUSDT",
+   "file": "BTCUSDT_D1.parquet",
+   "sha256": "20130880766a3d11df2595e35302bdcce015c843938d4e664fe2d5306163b55d",
+   "first": "2019-01-01T00:00:00+00:00",
+   "last": "2024-12-31T00:00:00+00:00",
+   "n_bars": 2192,
+   "timeframe": "D1",
+   "trust": "TRUSTED-WITH-CAVEAT",
+   "burnt_from": null,
+   "touched_burnt": false,
+   "loader_rules": {
+    "usable_from": "2019-01-01",
+    "clip_from": "2026-08-04"
+   },
+   "discontinuity_bars": [],
+   "feed_mismatch": false
+  },
+  {
+   "symbol": "ETHUSDT",
+   "file": "ETHUSDT_D1.parquet",
+   "sha256": "9f823c9455c417ba5eacdeb1969af48c8e2b5b7db2157f86c33b0d66152f5524",
+   "first": "2021-01-01T00:00:00+00:00",
+   "last": "2024-12-31T00:00:00+00:00",
+   "n_bars": 1461,
+   "timeframe": "D1",
+   "trust": "TRUSTED-WITH-CAVEAT",
+   "burnt_from": null,
+   "touched_burnt": false,
+   "loader_rules": {
+    "usable_from": "2021-01-01",
+    "clip_from": "2026-08-04"
+   },
+   "discontinuity_bars": [],
+   "feed_mismatch": false
+  }
+ ],
+ "touched_sealed": false,
+ "risk_usd": 100.0,
+ "per_symbol": {
+  "BTCUSDT": {
+   "n": 65,
+   "net_mean_R": 1.6373736336770361,
+   "gross_mean_R": 2.108050920408665
+  },
+  "ETHUSDT": {
+   "n": 56,
+   "net_mean_R": 0.22973267808490247,
+   "gross_mean_R": 0.2890796035225344
+  }
+ },
+ "net_mean_R_swap_lo": 0.9873283014051972,
+ "notes": [
+  "ledger seq 3, trial recorded; DSR and PBO use the trial count at this moment",
+  "DATA CAVEAT (TRUSTED-WITH-CAVEAT in data_trust.json, loader rules applied): BTCUSDT, ETHUSDT. Provenance: per each file's data_trust.json entry; personal research only.",
+  "SPREAD is the Exness bar spread field (median by UTC hour); slippage, swap and commission are placeholders: treat net R as indicative only",
+  "M1 stress2x"
+ ]
+}

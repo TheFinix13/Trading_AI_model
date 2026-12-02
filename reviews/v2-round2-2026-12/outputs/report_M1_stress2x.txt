@@ -1,0 +1,34 @@
+==============================================================================
+REPORT  study=v2-round2-2026-12-02  strategy=round2_crypto_tsmom  tf=D1
+params={"card": "v2_round2_2026-12-02.md", "cost": "stress2x", "family": "M1", "span": ["2019-01-01", "2024-12-31"]}  instruments=BTCUSDT,ETHUSDT
+------------------------------------------------------------------------------
+N TRIALS (this study) = 3   N TRIALS (whole ledger) = 3   N TRIALS (comparable group used for deflation) = 1
+[BTCUSDT] GATE PASS: 138 cuts x 2 probes, 102 orders on the full series, byte-identical (sha256 65d2568b89fe); all 65 order bars anchored (exhaustive for leaks that change an order the full run issues)
+  [ETHUSDT] GATE PASS: 122 cuts x 2 probes, 90 orders on the full series, byte-identical (sha256 ff7594b032ca); all 57 order bars anchored (exhaustive for leaks that change an order the full run issues)
+sealed bars touched: no
+  data BTCUSDT: 2019-01-01 to 2024-12-31 (2192 bars, sha256 2013088076)
+  data ETHUSDT: 2021-01-01 to 2024-12-31 (1461 bars, sha256 9f823c9455)
+cost table: EXNESS BAR SPREAD FIELD (a bar-level quote, not tick-level fills; slippage, swap and commission are still placeholders); source=spread_by_hour_round2.csv:median_by_utc_hour; Exness demo Standard bar spread field, true H1 2021-07 to 2024-12; stress x2; tables for AUDUSD,BTCUSDT,ETHUSDT,EURJPY,EURUSD,GBPJPY,GBPUSD,NZDUSD,USDCAD,USDCHF,USDJPY,XAGUSD,XAUUSD, any other symbol uses the placeholder profile
+------------------------------------------------------------------------------
+trades: 121   risk per trade: 100 USD   refused: {'rejected_min_lot': 1}
+GROSS mean R 1.266  [0.065, 2.660] (95% block bootstrap)
+NET   mean R 0.986  [-0.048, 2.336]   sd 7.384   t 1.47
+swap timing bound: net mean R 0.986 with in-bar exits at bar close; 0.987 with them at bar open (true value lies between)
+cost per trade in R: spread 0.031  slippage 0.019  swap 0.231  commission 0.000  total 0.280
+cost in USD (sum): spread 354.40  slippage 211.31  swap 2707.64  commission 0.00
+hit rate 36.4%   break-even win rate: gross 14.4%  net of costs 16.8%   avg win 4.187 R  avg loss 0.843 R  PF 2.84
+max drawdown (closed trades): 13.13 R = 1302.98 USD   years positive: 4 of 7
+deflated Sharpe, comparable trials only (same timeframe, universe, span, cost contract; N=1): 0.999   per-day Sharpe 0.0309   var across trials 0.000456   [var(Sharpe) across trials unavailable: used 1/n_obs floor; no earlier trial shares this group (timeframe, universe, span, cost contract)]
+  sensitivity, whole programme pooled (N=3, not comparable trials): 0.454
+probability of backtest overfitting: n/a over 1 configurations [need at least 2 configurations]
+------------------------------------------------------------------------------
+controls (mean net R over runs [2.5%, 97.5%]; p_ge = share of runs >= strategy)
+  (not run)
+------------------------------------------------------------------------------
+  BTCUSDT: n 65  net mean R 1.637  gross 2.108
+  ETHUSDT: n 56  net mean R 0.230  gross 0.289
+note: ledger seq 3, trial recorded; DSR and PBO use the trial count at this moment
+note: DATA CAVEAT (TRUSTED-WITH-CAVEAT in data_trust.json, loader rules applied): BTCUSDT, ETHUSDT. Provenance: per each file's data_trust.json entry; personal research only.
+note: SPREAD is the Exness bar spread field (median by UTC hour); slippage, swap and commission are placeholders: treat net R as indicative only
+note: M1 stress2x
+==============================================================================
