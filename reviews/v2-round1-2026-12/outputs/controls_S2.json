@@ -1,0 +1,108 @@
+{
+ "family": "S2",
+ "n_trades": 4494,
+ "real_mean_R": -0.01580352582796955,
+ "n_runs": 100,
+ "horizon_bars": 16,
+ "controls": [
+  {
+   "control": "monkey[uncapped]",
+   "n_runs": 100,
+   "mean_R": -0.05435807157128908,
+   "lo": -0.08296176959960695,
+   "hi": -0.015558810563587785,
+   "strategy_mean_R": -0.01580352582796955,
+   "p_ge": 0.03,
+   "mean_trades_per_run": 4468.85,
+   "horizon_bars": null
+  },
+  {
+   "control": "monkey[capped 16 bars]",
+   "n_runs": 100,
+   "mean_R": -0.05096730687638936,
+   "lo": -0.07892860882277611,
+   "hi": -0.0232019636622599,
+   "strategy_mean_R": -0.01580352582796955,
+   "p_ge": 0.01,
+   "mean_trades_per_run": 4469.16,
+   "horizon_bars": 16
+  },
+  {
+   "control": "coin_flip[uncapped]",
+   "n_runs": 100,
+   "mean_R": -0.04011578536463151,
+   "lo": -0.06782881068387099,
+   "hi": -0.014866354008044204,
+   "strategy_mean_R": -0.01580352582796955,
+   "p_ge": 0.08,
+   "mean_trades_per_run": 3800.32,
+   "horizon_bars": null
+  },
+  {
+   "control": "coin_flip[capped 16 bars]",
+   "n_runs": 100,
+   "mean_R": -0.04076423432577427,
+   "lo": -0.06571295817130328,
+   "hi": -0.016406598507712204,
+   "strategy_mean_R": -0.01580352582796955,
+   "p_ge": 0.03,
+   "mean_trades_per_run": 4492.0,
+   "horizon_bars": 16
+  },
+  {
+   "control": "shuffled_bars[block 1]",
+   "n_runs": 100,
+   "mean_R": -0.03417079311011171,
+   "lo": -0.05838947280788825,
+   "hi": 0.0015608710376649323,
+   "strategy_mean_R": -0.01580352582796955,
+   "p_ge": 0.11,
+   "mean_trades_per_run": 2412.55,
+   "block": 1
+  },
+  {
+   "control": "shuffled_bars[block 5]",
+   "n_runs": 100,
+   "mean_R": -0.0442016246657089,
+   "lo": -0.06991154505514921,
+   "hi": -0.010470821450054627,
+   "strategy_mean_R": -0.01580352582796955,
+   "p_ge": 0.04,
+   "mean_trades_per_run": 2499.87,
+   "block": 5
+  },
+  {
+   "control": "shuffled_bars[block 20]",
+   "n_runs": 100,
+   "mean_R": -0.055234545651163626,
+   "lo": -0.08344235392360623,
+   "hi": -0.02003446302432459,
+   "strategy_mean_R": -0.01580352582796955,
+   "p_ge": 0.03,
+   "mean_trades_per_run": 2544.42,
+   "block": 20
+  },
+  {
+   "control": "null[sign_flip]",
+   "n_runs": 100,
+   "mean_R": -0.046755957447372626,
+   "lo": -0.07447771933814969,
+   "hi": -0.025379115627194127,
+   "strategy_mean_R": -0.01580352582796955,
+   "p_ge": 0.01,
+   "mean_trades_per_run": 4493.87,
+   "family_null": "sign_flip"
+  },
+  {
+   "control": "null[vol_matched_shuffle]",
+   "n_runs": 100,
+   "mean_R": -0.041595669080974194,
+   "lo": -0.06982217797670927,
+   "hi": -0.010945370520271483,
+   "strategy_mean_R": -0.01580352582796955,
+   "p_ge": 0.06,
+   "mean_trades_per_run": 2573.24,
+   "family_null": "vol_matched_shuffle"
+  }
+ ]
+}

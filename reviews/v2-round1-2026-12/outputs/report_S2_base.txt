@@ -1,0 +1,37 @@
+==============================================================================
+REPORT  study=v2-round1-2026-12-02  strategy=round1_session_1r_regime  tf=H1
+params={"card": "v2_round1_2026-12-02.md", "cost": "base", "family": "S2", "span": ["2015-01-01", "2024-12-31"]}  instruments=EURUSD,GBPUSD,XAUUSD
+------------------------------------------------------------------------------
+N TRIALS (this study) = 2   N TRIALS (whole ledger) = 2   N TRIALS (comparable group used for deflation) = 2
+[EURUSD] GATE PASS: 188 cuts x 2 probes, 2171 orders on the full series, byte-identical (sha256 6a6fc694c805); 90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)
+  [GBPUSD] GATE PASS: 188 cuts x 2 probes, 2297 orders on the full series, byte-identical (sha256 e2eb3708be32); 90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)
+  [XAUUSD] GATE PASS: 188 cuts x 2 probes, 1236 orders on the full series, byte-identical (sha256 e5c42dc74c9f); 90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)
+sealed bars touched: no
+  data EURUSD: 2015-01-01 to 2024-12-31 (62349 bars, sha256 4fe9d68f0b)
+  data GBPUSD: 2015-01-01 to 2024-12-31 (62313 bars, sha256 239dd2fbfb)
+  data XAUUSD: 2017-02-27 to 2024-12-31 (46355 bars, sha256 fb327f26c5)
+cost table: EXNESS BAR SPREAD FIELD (a bar-level quote, not tick-level fills; slippage, swap and commission are still placeholders); source=exness_spread_by_hour.csv:median_by_utc_hour; Exness demo Standard bar spread field, true H1 2021-07 to 2024-12; stress x1; tables for EURUSD,GBPUSD,XAUUSD, any other symbol uses the placeholder profile
+------------------------------------------------------------------------------
+trades: 4494   risk per trade: 100 USD   refused: none
+GROSS mean R 0.025  [-0.003, 0.052] (95% block bootstrap)
+NET   mean R -0.016  [-0.043, 0.011]   sd 0.884   t -1.20
+swap timing bound: net mean R -0.016 with in-bar exits at bar close; -0.016 with them at bar open (true value lies between)
+cost per trade in R: spread 0.029  slippage 0.010  swap 0.001  commission 0.000  total 0.040
+cost in USD (sum): spread 12822.30  slippage 4536.95  swap 395.76  commission 0.00
+hit rate 49.2%   break-even win rate: gross 48.9%  net of costs 50.2%   avg win 0.821 R  avg loss 0.826 R  PF 0.96
+max drawdown (closed trades): 100.52 R = 9860.33 USD   years positive: 2 of 10
+deflated Sharpe, comparable trials only (same timeframe, universe, span, cost contract; N=2): 0.122   per-day Sharpe -0.0181   var across trials 0.000005
+  sensitivity, whole programme pooled (N=2, not comparable trials): 0.122
+probability of backtest overfitting: 0.43 over 2 configurations
+------------------------------------------------------------------------------
+controls (mean net R over runs [2.5%, 97.5%]; p_ge = share of runs >= strategy)
+  (not run)
+------------------------------------------------------------------------------
+  EURUSD: n 1702  net mean R -0.003  gross 0.040
+  GBPUSD: n 1837  net mean R -0.034  gross 0.002
+  XAUUSD: n 955  net mean R -0.003  gross 0.040
+note: ledger seq 2, trial recorded; DSR and PBO use the trial count at this moment
+note: DATA CAVEAT (TRUSTED-WITH-CAVEAT in data_trust.json, loader rules applied): EURUSD, GBPUSD, XAUUSD. Provenance: Dukascopy BID candles, personal research only.
+note: SPREAD is the Exness bar spread field (median by UTC hour); slippage, swap and commission are placeholders: treat net R as indicative only
+note: S2 base
+==============================================================================

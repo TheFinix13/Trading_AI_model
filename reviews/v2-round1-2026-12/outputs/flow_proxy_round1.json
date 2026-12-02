@@ -1,0 +1,28 @@
+{
+ "written": "2026-12-02",
+ "measurement_only": true,
+ "note": "Spearman rank correlations; direction = signed imbalance vs signed London move in range units; magnitude = |imbalance| vs |move|. No rule, no trial.",
+ "rows": {
+  "EURUSD": {
+   "days": 2602,
+   "rho_direction": -0.0211,
+   "p_direction": 0.282033,
+   "rho_magnitude": -0.0846,
+   "p_magnitude": 1.6e-05
+  },
+  "GBPUSD": {
+   "days": 2600,
+   "rho_direction": -0.0064,
+   "p_direction": 0.74594,
+   "rho_magnitude": -0.0437,
+   "p_magnitude": 0.025806
+  },
+  "XAUUSD": {
+   "days": 2017,
+   "rho_direction": 0.052,
+   "p_direction": 0.019598,
+   "rho_magnitude": -0.0539,
+   "p_magnitude": 0.015399
+  }
+ }
+}

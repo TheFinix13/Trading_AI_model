@@ -1,0 +1,37 @@
+==============================================================================
+REPORT  study=v2-round1-2026-12-02  strategy=round1_session_1r  tf=H1
+params={"card": "v2_round1_2026-12-02.md", "cost": "stress2x", "family": "S1", "span": ["2015-01-01", "2024-12-31"]}  instruments=EURUSD,GBPUSD,XAUUSD
+------------------------------------------------------------------------------
+N TRIALS (this study) = 3   N TRIALS (whole ledger) = 3   N TRIALS (comparable group used for deflation) = 1
+[EURUSD] GATE PASS: 188 cuts x 2 probes, 2346 orders on the full series, byte-identical (sha256 606fafe860e3); 90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)
+  [GBPUSD] GATE PASS: 188 cuts x 2 probes, 2462 orders on the full series, byte-identical (sha256 59601e0af0ca); 90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)
+  [XAUUSD] GATE PASS: 188 cuts x 2 probes, 1395 orders on the full series, byte-identical (sha256 b90436b94144); 90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)
+sealed bars touched: no
+  data EURUSD: 2015-01-01 to 2024-12-31 (62349 bars, sha256 4fe9d68f0b)
+  data GBPUSD: 2015-01-01 to 2024-12-31 (62313 bars, sha256 239dd2fbfb)
+  data XAUUSD: 2017-02-27 to 2024-12-31 (46355 bars, sha256 fb327f26c5)
+cost table: EXNESS BAR SPREAD FIELD (a bar-level quote, not tick-level fills; slippage, swap and commission are still placeholders); source=exness_spread_by_hour.csv:median_by_utc_hour; Exness demo Standard bar spread field, true H1 2021-07 to 2024-12; stress x2; tables for EURUSD,GBPUSD,XAUUSD, any other symbol uses the placeholder profile
+------------------------------------------------------------------------------
+trades: 4864   risk per trade: 100 USD   refused: none
+GROSS mean R 0.028  [0.002, 0.052] (95% block bootstrap)
+NET   mean R -0.050  [-0.077, -0.025]   sd 0.884   t -3.97
+swap timing bound: net mean R -0.050 with in-bar exits at bar close; -0.050 with them at bar open (true value lies between)
+cost per trade in R: spread 0.057  slippage 0.020  swap 0.001  commission 0.000  total 0.078
+cost in USD (sum): spread 26976.76  slippage 9635.26  swap 445.01  commission 0.00
+hit rate 47.5%   break-even win rate: gross 48.0%  net of costs 50.6%   avg win 0.813 R  avg loss 0.832 R  PF 0.88
+max drawdown (closed trades): 270.39 R = 26432.59 USD   years positive: 0 of 10
+deflated Sharpe, comparable trials only (same timeframe, universe, span, cost contract; N=1): 0.000   per-day Sharpe -0.0600   var across trials 0.000274   [var(Sharpe) across trials unavailable: used 1/n_obs floor; no earlier trial shares this group (timeframe, universe, span, cost contract)]
+  sensitivity, whole programme pooled (N=3, not comparable trials): 0.000
+probability of backtest overfitting: n/a over 1 configurations [need at least 2 configurations]
+------------------------------------------------------------------------------
+controls (mean net R over runs [2.5%, 97.5%]; p_ge = share of runs >= strategy)
+  (not run)
+------------------------------------------------------------------------------
+  EURUSD: n 1830  net mean R -0.038  gross 0.045
+  GBPUSD: n 1963  net mean R -0.063  gross 0.008
+  XAUUSD: n 1071  net mean R -0.047  gross 0.033
+note: ledger seq 3, trial recorded; DSR and PBO use the trial count at this moment
+note: DATA CAVEAT (TRUSTED-WITH-CAVEAT in data_trust.json, loader rules applied): EURUSD, GBPUSD, XAUUSD. Provenance: Dukascopy BID candles, personal research only.
+note: SPREAD is the Exness bar spread field (median by UTC hour); slippage, swap and commission are placeholders: treat net R as indicative only
+note: S1 stress2x
+==============================================================================

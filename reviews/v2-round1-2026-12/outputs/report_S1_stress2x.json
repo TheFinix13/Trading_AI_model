@@ -1,0 +1,223 @@
+{
+ "study_id": "v2-round1-2026-12-02",
+ "strategy_id": "round1_session_1r",
+ "params": {
+  "family": "S1",
+  "cost": "stress2x",
+  "card": "v2_round1_2026-12-02.md",
+  "span": [
+   "2015-01-01",
+   "2024-12-31"
+  ]
+ },
+ "instruments": [
+  "EURUSD",
+  "GBPUSD",
+  "XAUUSD"
+ ],
+ "timeframe": "H1",
+ "n_trials_study": 3,
+ "n_trials_all": 3,
+ "n_trades": 4864,
+ "gross_mean_R": 0.027582503684831144,
+ "net_mean_R": -0.05029890804594304,
+ "net_ci": [
+  -0.07665179377819263,
+  -0.02514665625426574
+ ],
+ "gross_ci": [
+  0.0015895168531682975,
+  0.052406653925131746
+ ],
+ "sd_R": 0.8837252280314708,
+ "t_stat": -3.9695208454074438,
+ "hit_rate": 0.4751233552631579,
+ "breakeven_win_rate_net": 0.5057003591189676,
+ "breakeven_win_rate_gross": 0.4799034128495974,
+ "avg_win_R": 0.8131186528628372,
+ "avg_loss_R": 0.8318727361932956,
+ "profit_factor": 0.884802138397266,
+ "max_dd_R": 270.390354198768,
+ "max_dd_usd": 26432.59400000462,
+ "years_positive": 0,
+ "years_total": 10,
+ "cost_R_per_trade": {
+  "spread": 0.05667480129370463,
+  "slippage": 0.02024213569310459,
+  "swap": 0.0009644747439649604,
+  "commission": 0.0,
+  "total": 0.07788141173077417
+ },
+ "cost_usd_total": {
+  "spread": 26976.760000000002,
+  "slippage": 9635.259999999998,
+  "swap": 445.01,
+  "commission": 0.0
+ },
+ "refusals": {},
+ "deflated_sharpe": {
+  "dsr": 0.00015019515427572487,
+  "n_trials": 1,
+  "var_sharpe": 0.0002737476047084588,
+  "sharpe_per_obs": -0.05998197338652985,
+  "note": "var(Sharpe) across trials unavailable: used 1/n_obs floor; no earlier trial shares this group (timeframe, universe, span, cost contract)",
+  "scope": "group",
+  "programme": {
+   "dsr": 4.6136488749286575e-07,
+   "n_trials": 3,
+   "var_sharpe": 0.0006325561088970421
+  }
+ },
+ "pbo": {
+  "pbo": NaN,
+  "n_configs": 1,
+  "note": "need at least 2 configurations"
+ },
+ "gate": {
+  "passed": true,
+  "summary": "[EURUSD] GATE PASS: 188 cuts x 2 probes, 2346 orders on the full series, byte-identical (sha256 606fafe860e3); 90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)\n  [GBPUSD] GATE PASS: 188 cuts x 2 probes, 2462 orders on the full series, byte-identical (sha256 59601e0af0ca); 90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)\n  [XAUUSD] GATE PASS: 188 cuts x 2 probes, 1395 orders on the full series, byte-identical (sha256 b90436b94144); 90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)",
+  "per_symbol": {
+   "EURUSD": {
+    "passed": true,
+    "status": "pass",
+    "n_cuts": 188,
+    "n_orders_full": 2346,
+    "n_divergent": 0,
+    "full_orders_sha256": "606fafe860e39ac6dd4f4941af6494dec51eb28e6522024281498827b9127668",
+    "modes": [
+     "prefix",
+     "perturb"
+    ],
+    "symbol": "EURUSD",
+    "n_anchored_orders": 90,
+    "exhaustive": false,
+    "detectable_leak_rate_99": 0.049881492681856265,
+    "target_leak_rate": 0.05,
+    "power_statement": "90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)",
+    "first_divergence": null
+   },
+   "GBPUSD": {
+    "passed": true,
+    "status": "pass",
+    "n_cuts": 188,
+    "n_orders_full": 2462,
+    "n_divergent": 0,
+    "full_orders_sha256": "59601e0af0cabd4d5ac6563b6188c314ee0b80ff4c1f6a065e1259de42ac62eb",
+    "modes": [
+     "prefix",
+     "perturb"
+    ],
+    "symbol": "GBPUSD",
+    "n_anchored_orders": 90,
+    "exhaustive": false,
+    "detectable_leak_rate_99": 0.049881492681856265,
+    "target_leak_rate": 0.05,
+    "power_statement": "90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)",
+    "first_divergence": null
+   },
+   "XAUUSD": {
+    "passed": true,
+    "status": "pass",
+    "n_cuts": 188,
+    "n_orders_full": 1395,
+    "n_divergent": 0,
+    "full_orders_sha256": "b90436b941448959d9a5e1ffcfb9525e3cc4ec3072076d4efc3ba88e626579e5",
+    "modes": [
+     "prefix",
+     "perturb"
+    ],
+    "symbol": "XAUUSD",
+    "n_anchored_orders": 90,
+    "exhaustive": false,
+    "detectable_leak_rate_99": 0.049881492681856265,
+    "target_leak_rate": 0.05,
+    "power_statement": "90 anchored order bars (distinct bars with at least one order, not individual orders): catches a leak affecting >= 5.0% of order bars with 99% probability (independence approximation, not a proof)",
+    "first_divergence": null
+   }
+  }
+ },
+ "controls": [],
+ "cost_source": "cost table: EXNESS BAR SPREAD FIELD (a bar-level quote, not tick-level fills; slippage, swap and commission are still placeholders); source=exness_spread_by_hour.csv:median_by_utc_hour; Exness demo Standard bar spread field, true H1 2021-07 to 2024-12; stress x2; tables for EURUSD,GBPUSD,XAUUSD, any other symbol uses the placeholder profile",
+ "spans": [
+  {
+   "symbol": "EURUSD",
+   "file": "EURUSD_H1.parquet",
+   "sha256": "4fe9d68f0b235bea67730c66bf2152bcd1ea29eb7397e5250eef8555251b7859",
+   "first": "2015-01-01T22:00:00+00:00",
+   "last": "2024-12-31T00:00:00+00:00",
+   "n_bars": 62349,
+   "timeframe": "H1",
+   "trust": "TRUSTED-WITH-CAVEAT",
+   "burnt_from": "2025-01-01",
+   "touched_burnt": false,
+   "loader_rules": {
+    "clip_from": "2026-08-04",
+    "drop_flat_zero_volume": true,
+    "drop_zero_volume": true
+   },
+   "discontinuity_bars": [],
+   "feed_mismatch": false
+  },
+  {
+   "symbol": "GBPUSD",
+   "file": "GBPUSD_H1.parquet",
+   "sha256": "239dd2fbfbe611283e652437921f18557e74c75da593b231710ddf53736cf850",
+   "first": "2015-01-01T22:00:00+00:00",
+   "last": "2024-12-31T00:00:00+00:00",
+   "n_bars": 62313,
+   "timeframe": "H1",
+   "trust": "TRUSTED-WITH-CAVEAT",
+   "burnt_from": "2025-01-01",
+   "touched_burnt": false,
+   "loader_rules": {
+    "clip_from": "2026-08-04"
+   },
+   "discontinuity_bars": [],
+   "feed_mismatch": false
+  },
+  {
+   "symbol": "XAUUSD",
+   "file": "XAUUSD_H1.parquet",
+   "sha256": "fb327f26c5edbda7f22e2bafae226fcd75331850834d2c3e354363334cbf883f",
+   "first": "2017-02-27T00:00:00+00:00",
+   "last": "2024-12-31T00:00:00+00:00",
+   "n_bars": 46355,
+   "timeframe": "H1",
+   "trust": "TRUSTED-WITH-CAVEAT",
+   "burnt_from": null,
+   "touched_burnt": false,
+   "loader_rules": {
+    "usable_from": "2017-02-27",
+    "clip_from": "2026-08-04"
+   },
+   "discontinuity_bars": [],
+   "feed_mismatch": false
+  }
+ ],
+ "touched_sealed": false,
+ "risk_usd": 100.0,
+ "per_symbol": {
+  "EURUSD": {
+   "n": 1830,
+   "net_mean_R": -0.037931227258502426,
+   "gross_mean_R": 0.045058710035845446
+  },
+  "GBPUSD": {
+   "n": 1963,
+   "net_mean_R": -0.06342389516557416,
+   "gross_mean_R": 0.008201008890496098
+  },
+  "XAUUSD": {
+   "n": 1071,
+   "net_mean_R": -0.047375010870574594,
+   "gross_mean_R": 0.03324489085469439
+  }
+ },
+ "net_mean_R_swap_lo": -0.05029890804594304,
+ "notes": [
+  "ledger seq 3, trial recorded; DSR and PBO use the trial count at this moment",
+  "DATA CAVEAT (TRUSTED-WITH-CAVEAT in data_trust.json, loader rules applied): EURUSD, GBPUSD, XAUUSD. Provenance: Dukascopy BID candles, personal research only.",
+  "SPREAD is the Exness bar spread field (median by UTC hour); slippage, swap and commission are placeholders: treat net R as indicative only",
+  "S1 stress2x"
+ ]
+}
