@@ -1,0 +1,93 @@
+{
+ "written": "2026-12-02",
+ "source": "/Users/the1finix/Documents/GitHub/finance-research-experiments/reviews/exness_probe_2026-11-20/exness_symbols.csv",
+ "conversion_rates_placeholder": {
+  "USD": 1.0,
+  "JPY": 0.007692307692307693,
+  "CHF": 1.0526315789473684,
+  "CAD": 0.7407407407407407
+ },
+ "universe": {
+  "EURUSD": {
+   "swap_long_pts": -5.5,
+   "swap_short_pts": 0.0,
+   "usd_long_per_lot_night": -5.5,
+   "usd_short_per_lot_night": 0.0,
+   "best_side_usd": 0.0
+  },
+  "GBPUSD": {
+   "swap_long_pts": -1.4,
+   "swap_short_pts": -1.4,
+   "usd_long_per_lot_night": -1.4,
+   "usd_short_per_lot_night": -1.4,
+   "best_side_usd": -1.4
+  },
+  "USDJPY": {
+   "swap_long_pts": 0.0,
+   "swap_short_pts": -14.1,
+   "usd_long_per_lot_night": 0.0,
+   "usd_short_per_lot_night": -10.846,
+   "best_side_usd": 0.0
+  },
+  "USDCHF": {
+   "swap_long_pts": 0.0,
+   "swap_short_pts": -10.4,
+   "usd_long_per_lot_night": 0.0,
+   "usd_short_per_lot_night": -10.947,
+   "best_side_usd": 0.0
+  },
+  "USDCAD": {
+   "swap_long_pts": 0.0,
+   "swap_short_pts": -7.8,
+   "usd_long_per_lot_night": 0.0,
+   "usd_short_per_lot_night": -5.778,
+   "best_side_usd": 0.0
+  },
+  "AUDUSD": {
+   "swap_long_pts": 0.0,
+   "swap_short_pts": -2.4,
+   "usd_long_per_lot_night": 0.0,
+   "usd_short_per_lot_night": -2.4,
+   "best_side_usd": 0.0
+  },
+  "NZDUSD": {
+   "swap_long_pts": -3.8,
+   "swap_short_pts": 0.0,
+   "usd_long_per_lot_night": -3.8,
+   "usd_short_per_lot_night": 0.0,
+   "best_side_usd": 0.0
+  },
+  "EURJPY": {
+   "swap_long_pts": 0.0,
+   "swap_short_pts": -8.8,
+   "usd_long_per_lot_night": 0.0,
+   "usd_short_per_lot_night": -6.769,
+   "best_side_usd": 0.0
+  },
+  "GBPJPY": {
+   "swap_long_pts": 0.0,
+   "swap_short_pts": -18.8,
+   "usd_long_per_lot_night": 0.0,
+   "usd_short_per_lot_night": -14.462,
+   "best_side_usd": 0.0
+  },
+  "XAUUSD": {
+   "swap_long_pts": -452.0,
+   "swap_short_pts": 0.0,
+   "usd_long_per_lot_night": -45.2,
+   "usd_short_per_lot_night": 0.0,
+   "best_side_usd": 0.0
+  },
+  "XAGUSD": {
+   "swap_long_pts": -5.4,
+   "swap_short_pts": 0.0,
+   "usd_long_per_lot_night": -27.0,
+   "usd_short_per_lot_night": 0.0,
+   "best_side_usd": 0.0
+  }
+ },
+ "universe_positive_sides": 0,
+ "all_symbols": 358,
+ "all_positive_swap_entries": 0,
+ "verdict": "dead_at_gate_2"
+}
