@@ -85,10 +85,13 @@ class SquadSleeve(Sleeve):
     timeframe = "H4"
 
     def __init__(self, engine: SquadEngine, symbols: Sequence[str],
-                 on_note: Callable[[str, dict], None] | None = None):
+                 on_note: Callable[[str, dict], None] | None = None, newsguard=None):
         self.engine = engine
         self.symbols = tuple(symbols)
         self.on_note = on_note                      # optional: (code, detail) -> None, for the runner's journal
+        # optional E034 size-down overlay (deploy/squad_vm/newsguard.py, card reviews/v2-newsguard-2026-12/CARD.md):
+        # ``risk_R(symbol) -> (target_risk_R, note | None)``, asked once per ENTRY signal, never for exits or modifies.
+        self.newsguard = newsguard
         if self.engine.multi_position:
             raise ValueError("the bridge supports the single-position arms only (phi41/arm3): "
                              "one position per sleeve and symbol is the platform engine's own rule")
@@ -145,10 +148,15 @@ class SquadSleeve(Sleeve):
             target_distance = None
             if tp is not None and (tp - entry) * side > 0:
                 target_distance = abs(tp - entry)
+            risk_R, guard_note = 1.0, None
+            if self.newsguard is not None:
+                risk_R, guard_note = self.newsguard.risk_R(symbol)
             signals.append(Signal(self.sleeve_id, symbol, "enter", side=side,
                                   stop_distance=stop_distance, target_distance=target_distance,
-                                  target_risk_R=1.0, tag=f"{ot.agent_id}",
+                                  target_risk_R=risk_R, tag=f"{ot.agent_id}",
                                   reason_code="squad_entry"))
+            if guard_note and self.on_note:
+                self.on_note("bridge_newsguard", dict(guard_note, target_risk_R=risk_R))
             if self.on_note:
                 self.on_note("bridge_enter", {
                     "symbol": symbol, "side": side, "agent_id": ot.agent_id,

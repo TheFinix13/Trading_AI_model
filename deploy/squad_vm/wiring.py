@@ -88,6 +88,8 @@ class Wiring:
     mt5port: MT5Port                                 # the platform adapter at the bottom
     reader: Mt5Reader
     clock: Callable[[], datetime]
+    news: object                                     # the loaded, non-stale US calendar (also held by the governor); the runner
+                                                     # hands it to the E034 size-down overlay (newsguard.py)
 
 
 def now_utc() -> datetime:
@@ -182,7 +184,7 @@ def build(cfg: SquadConfig, env: Mapping | None = None, *, send_orders: bool = F
                          approvals=approvals, cap=cap, alerts=alerts, clock=clock,
                          kill_exists=lambda: os.path.exists(cfg.kill_file), send_orders=send_orders)
     return Wiring(cfg, env, expected, refuse, send_orders, csv_catalog, catalog, costs, approvals, cap,
-                  journal, alerts, governor, port, dry, mt5port, reader, clock)
+                  journal, alerts, governor, port, dry, mt5port, reader, clock, news)
 
 
 def _refuse_place(req):                                                  # replaces MT5Port.place on a dry run

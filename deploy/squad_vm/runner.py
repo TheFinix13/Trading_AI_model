@@ -217,14 +217,19 @@ def build_engines(w: Wiring):
     from agent.squad.order_bridge import SquadSleeve
     from agent.squad.roster import build_roster
 
+    from .newsguard import NewsSizeDown
+
     acct = w.mt5port.account()
     # the same roster the Mac shadow runner builds (build_live_roster, parity off, Sae off), constructed directly so the PC
     # never imports the script's notifier and dotenv machinery
     roster = build_roster(symbols=tuple(w.cfg.symbols), barou_v12=False, barou_v13=True)
     squad = SquadEngine(roster, Path(w.cfg.engine_dir), aggregator_arm=w.cfg.aggregator_arm,
                         source_label="squad_vm_demo", equity=float(acct.equity), risk_derived_sizing=False)
+    # E034 size-down (card reviews/v2-newsguard-2026-12/CARD.md): entries decided within 30 minutes of a scheduled US release are
+    # emitted at target_risk_R 0.5. The catalog is the broker-refreshed one, the calendar the same non-stale one the governor holds.
     bridge = SquadSleeve(squad, tuple(w.cfg.symbols),
-                         on_note=lambda code, detail: heartbeat(w, code, dict(detail)))
+                         on_note=lambda code, detail: heartbeat(w, code, dict(detail)),
+                         newsguard=NewsSizeDown(w.news, w.catalog, w.clock))
     alloc = Allocator(AllocatorConfig(sleeve_ids=(SLEEVE_ID,), base_risk_frac=w.cfg.base_risk_frac,
                                       max_risk_frac=w.cfg.base_risk_frac,   # month one: evidence may not raise risk above base
                                       vol_target_frac=None, min_lot_overshoot=1.0), w.catalog)
