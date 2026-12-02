@@ -1,0 +1,915 @@
+{
+ "written": "2026-12-02",
+ "end_exclusive": "2025-01-01",
+ "bound_limit": 0.1,
+ "nights": {
+  "H4": 1,
+  "D1": 3,
+  "W1": 7
+ },
+ "rows": {
+  "AUDUSD": {
+   "range_source": "data/mt5_squad_2026-12-02/parquet/AUDUSD",
+   "design_span": [
+    "2018-07-03",
+    "2024-12-31"
+   ],
+   "bars": {
+    "H4": 5647,
+    "D1": 2027
+   },
+   "spread_table": 0.00011,
+   "spread_fresh_export": null,
+   "fresh_over_table": null,
+   "fresh_flagged": false,
+   "swap_long_price": 0.0,
+   "swap_short_price": -2.4e-05,
+   "horizons": {
+    "H4": {
+     "range_unit": 0.0022499999999999742,
+     "nights": 1,
+     "cost_per_R": 0.1084,
+     "spread_share": 0.0978,
+     "swap_share": 0.0107,
+     "admitted": false
+    },
+    "D1": {
+     "range_unit": 0.005319999999999991,
+     "nights": 3,
+     "cost_per_R": 0.0549,
+     "spread_share": 0.0414,
+     "swap_share": 0.0135,
+     "admitted": true
+    },
+    "W1": {
+     "range_unit": 0.01376000000000005,
+     "nights": 7,
+     "cost_per_R": 0.0282,
+     "spread_share": 0.016,
+     "swap_share": 0.0122,
+     "admitted": true
+    }
+   }
+  },
+  "BTCUSD": {
+   "range_source": "data/fetched_2026-11-20/parquet/BTCUSDT",
+   "design_span": [
+    "2019-01-01",
+    "2024-12-31"
+   ],
+   "bars": {
+    "H4": 13147,
+    "D1": 2192
+   },
+   "spread_table": 22.005000000000003,
+   "spread_fresh_export": 6.4,
+   "fresh_over_table": 0.29,
+   "fresh_flagged": false,
+   "swap_long_price": -14.388,
+   "swap_short_price": 0.0,
+   "horizons": {
+    "H4": {
+     "range_unit": 373.8000000000011,
+     "nights": 1,
+     "cost_per_R": 0.1562,
+     "spread_share": 0.1177,
+     "swap_share": 0.0385,
+     "admitted": false
+    },
+    "D1": {
+     "range_unit": 998.369999999999,
+     "nights": 3,
+     "cost_per_R": 0.0873,
+     "spread_share": 0.0441,
+     "swap_share": 0.0432,
+     "admitted": true
+    },
+    "W1": {
+     "range_unit": 3004.364999999999,
+     "nights": 7,
+     "cost_per_R": 0.0482,
+     "spread_share": 0.0146,
+     "swap_share": 0.0335,
+     "admitted": true
+    }
+   }
+  },
+  "DE30": {
+   "range_source": "data/mt5_squad2_2026-12-02/parquet/DE30",
+   "design_span": [
+    "2023-06-26",
+    "2024-12-30"
+   ],
+   "bars": {
+    "H4": 1177,
+    "D1": 235
+   },
+   "spread_table": 5.6000000000000005,
+   "spread_fresh_export": 5.9,
+   "fresh_over_table": 1.05,
+   "fresh_flagged": false,
+   "swap_long_price": -4.3,
+   "swap_short_price": 0.0,
+   "horizons": {
+    "H4": {
+     "range_unit": 73.0,
+     "nights": 1,
+     "cost_per_R": 0.2123,
+     "spread_share": 0.1534,
+     "swap_share": 0.0589,
+     "admitted": false
+    },
+    "D1": {
+     "range_unit": 190.79999999999927,
+     "nights": 3,
+     "cost_per_R": 0.1263,
+     "spread_share": 0.0587,
+     "swap_share": 0.0676,
+     "admitted": false
+    },
+    "W1": {
+     "range_unit": 532.7999999999993,
+     "nights": 7,
+     "cost_per_R": 0.0775,
+     "spread_share": 0.021,
+     "swap_share": 0.0565,
+     "admitted": true
+    }
+   }
+  },
+  "ETHUSD": {
+   "range_source": "data/fetched_2026-11-20/parquet/ETHUSDT",
+   "design_span": [
+    "2021-01-01",
+    "2024-12-31"
+   ],
+   "bars": {
+    "H4": 8766,
+    "D1": 1461
+   },
+   "spread_table": 2.17,
+   "spread_fresh_export": 1.0,
+   "fresh_over_table": 0.46,
+   "fresh_flagged": false,
+   "swap_long_price": -0.406,
+   "swap_short_price": 0.0,
+   "horizons": {
+    "H4": {
+     "range_unit": 43.66500000000008,
+     "nights": 1,
+     "cost_per_R": 0.1087,
+     "spread_share": 0.0994,
+     "swap_share": 0.0093,
+     "admitted": false
+    },
+    "D1": {
+     "range_unit": 117.70000000000027,
+     "nights": 3,
+     "cost_per_R": 0.0472,
+     "spread_share": 0.0369,
+     "swap_share": 0.0103,
+     "admitted": true
+    },
+    "W1": {
+     "range_unit": 323.81499999999994,
+     "nights": 7,
+     "cost_per_R": 0.0222,
+     "spread_share": 0.0134,
+     "swap_share": 0.0088,
+     "admitted": true
+    }
+   }
+  },
+  "EURJPY": {
+   "range_source": "data/mt5_squad_2026-12-02/parquet/EURJPY",
+   "design_span": [
+    "2018-07-03",
+    "2024-12-31"
+   ],
+   "bars": {
+    "H4": 5647,
+    "D1": 2027
+   },
+   "spread_table": 0.019,
+   "spread_fresh_export": null,
+   "fresh_over_table": null,
+   "fresh_flagged": false,
+   "swap_long_price": 0.0,
+   "swap_short_price": -0.0088,
+   "horizons": {
+    "H4": {
+     "range_unit": 0.4000000000000057,
+     "nights": 1,
+     "cost_per_R": 0.117,
+     "spread_share": 0.095,
+     "swap_share": 0.022,
+     "admitted": false
+    },
+    "D1": {
+     "range_unit": 0.8059999999999832,
+     "nights": 3,
+     "cost_per_R": 0.0799,
+     "spread_share": 0.0471,
+     "swap_share": 0.0328,
+     "admitted": true
+    },
+    "W1": {
+     "range_unit": 2.1199999999999974,
+     "nights": 7,
+     "cost_per_R": 0.047,
+     "spread_share": 0.0179,
+     "swap_share": 0.0291,
+     "admitted": true
+    }
+   }
+  },
+  "EURUSD": {
+   "range_source": "data/mt5_squad_2026-12-02/parquet/EURUSD",
+   "design_span": [
+    "2018-07-03",
+    "2024-12-31"
+   ],
+   "bars": {
+    "H4": 5647,
+    "D1": 2027
+   },
+   "spread_table": 8e-05,
+   "spread_fresh_export": null,
+   "fresh_over_table": null,
+   "fresh_flagged": false,
+   "swap_long_price": -5.5e-05,
+   "swap_short_price": 0.0,
+   "horizons": {
+    "H4": {
+     "range_unit": 0.0022199999999998887,
+     "nights": 1,
+     "cost_per_R": 0.0968,
+     "spread_share": 0.0721,
+     "swap_share": 0.0248,
+     "admitted": true
+    },
+    "D1": {
+     "range_unit": 0.006000000000000005,
+     "nights": 3,
+     "cost_per_R": 0.0542,
+     "spread_share": 0.0267,
+     "swap_share": 0.0275,
+     "admitted": true
+    },
+    "W1": {
+     "range_unit": 0.015120000000000022,
+     "nights": 7,
+     "cost_per_R": 0.036,
+     "spread_share": 0.0106,
+     "swap_share": 0.0255,
+     "admitted": true
+    }
+   }
+  },
+  "GBPJPY": {
+   "range_source": "data/mt5_squad_2026-12-02/parquet/GBPJPY",
+   "design_span": [
+    "2000-01-02",
+    "2024-12-31"
+   ],
+   "bars": {
+    "H4": 32298,
+    "D1": 7800
+   },
+   "spread_table": 0.02,
+   "spread_fresh_export": null,
+   "fresh_over_table": null,
+   "fresh_flagged": false,
+   "swap_long_price": 0.0,
+   "swap_short_price": -0.0188,
+   "horizons": {
+    "H4": {
+     "range_unit": 0.5320000000000036,
+     "nights": 1,
+     "cost_per_R": 0.1105,
+     "spread_share": 0.0752,
+     "swap_share": 0.0353,
+     "admitted": false
+    },
+    "D1": {
+     "range_unit": 1.3499999999999943,
+     "nights": 3,
+     "cost_per_R": 0.0714,
+     "spread_share": 0.0296,
+     "swap_share": 0.0418,
+     "admitted": true
+    },
+    "W1": {
+     "range_unit": 3.5354999999999848,
+     "nights": 7,
+     "cost_per_R": 0.0485,
+     "spread_share": 0.0113,
+     "swap_share": 0.0372,
+     "admitted": true
+    }
+   }
+  },
+  "GBPUSD": {
+   "range_source": "data/mt5_squad_2026-12-02/parquet/GBPUSD",
+   "design_span": [
+    "2018-07-03",
+    "2024-12-31"
+   ],
+   "bars": {
+    "H4": 5647,
+    "D1": 2027
+   },
+   "spread_table": 8e-05,
+   "spread_fresh_export": null,
+   "fresh_over_table": null,
+   "fresh_flagged": false,
+   "swap_long_price": -1.4e-05,
+   "swap_short_price": -1.4e-05,
+   "horizons": {
+    "H4": {
+     "range_unit": 0.003009999999999957,
+     "nights": 1,
+     "cost_per_R": 0.0578,
+     "spread_share": 0.0532,
+     "swap_share": 0.0047,
+     "admitted": true
+    },
+    "D1": {
+     "range_unit": 0.008299999999999974,
+     "nights": 3,
+     "cost_per_R": 0.0243,
+     "spread_share": 0.0193,
+     "swap_share": 0.0051,
+     "admitted": true
+    },
+    "W1": {
+     "range_unit": 0.02098500000000003,
+     "nights": 7,
+     "cost_per_R": 0.0123,
+     "spread_share": 0.0076,
+     "swap_share": 0.0047,
+     "admitted": true
+    }
+   }
+  },
+  "NZDUSD": {
+   "range_source": "data/mt5_squad_2026-12-02/parquet/NZDUSD",
+   "design_span": [
+    "2018-07-03",
+    "2024-12-31"
+   ],
+   "bars": {
+    "H4": 5647,
+    "D1": 2027
+   },
+   "spread_table": 0.00012000000000000002,
+   "spread_fresh_export": null,
+   "fresh_over_table": null,
+   "fresh_flagged": false,
+   "swap_long_price": -3.8e-05,
+   "swap_short_price": 0.0,
+   "horizons": {
+    "H4": {
+     "range_unit": 0.0021399999999999197,
+     "nights": 1,
+     "cost_per_R": 0.1299,
+     "spread_share": 0.1121,
+     "swap_share": 0.0178,
+     "admitted": false
+    },
+    "D1": {
+     "range_unit": 0.005009999999999959,
+     "nights": 3,
+     "cost_per_R": 0.0707,
+     "spread_share": 0.0479,
+     "swap_share": 0.0228,
+     "admitted": true
+    },
+    "W1": {
+     "range_unit": 0.013194999999999957,
+     "nights": 7,
+     "cost_per_R": 0.0383,
+     "spread_share": 0.0182,
+     "swap_share": 0.0202,
+     "admitted": true
+    }
+   }
+  },
+  "UK100": {
+   "range_source": "data/mt5_squad2_2026-12-02/parquet/UK100",
+   "design_span": [
+    "2023-06-26",
+    "2024-12-31"
+   ],
+   "bars": {
+    "H4": 1171,
+    "D1": 232
+   },
+   "spread_table": 5.8075,
+   "spread_fresh_export": 6.03,
+   "fresh_over_table": 1.04,
+   "fresh_flagged": false,
+   "swap_long_price": -1.701,
+   "swap_short_price": 0.0,
+   "horizons": {
+    "H4": {
+     "range_unit": 30.31999999999971,
+     "nights": 1,
+     "cost_per_R": 0.4392,
+     "spread_share": 0.3831,
+     "swap_share": 0.0561,
+     "admitted": false
+    },
+    "D1": {
+     "range_unit": 71.69000000000051,
+     "nights": 3,
+     "cost_per_R": 0.2332,
+     "spread_share": 0.162,
+     "swap_share": 0.0712,
+     "admitted": false
+    },
+    "W1": {
+     "range_unit": 165.38000000000102,
+     "nights": 7,
+     "cost_per_R": 0.1422,
+     "spread_share": 0.0702,
+     "swap_share": 0.072,
+     "admitted": false
+    }
+   }
+  },
+  "UKOIL": {
+   "range_source": "data/mt5_squad2_2026-12-02/parquet/UKOIL",
+   "design_span": [
+    "2023-06-27",
+    "2024-12-31"
+   ],
+   "bars": {
+    "H4": 1192,
+    "D1": 200
+   },
+   "spread_table": 0.10200000000000001,
+   "spread_fresh_export": 0.09,
+   "fresh_over_table": 0.88,
+   "fresh_flagged": false,
+   "swap_long_price": 0.0,
+   "swap_short_price": -0.1279,
+   "horizons": {
+    "H4": {
+     "range_unit": 0.552500000000002,
+     "nights": 1,
+     "cost_per_R": 0.6007,
+     "spread_share": 0.3692,
+     "swap_share": 0.2315,
+     "admitted": false
+    },
+    "D1": {
+     "range_unit": 1.653500000000001,
+     "nights": 3,
+     "cost_per_R": 0.3554,
+     "spread_share": 0.1234,
+     "swap_share": 0.2321,
+     "admitted": false
+    },
+    "W1": {
+     "range_unit": 3.7620000000000005,
+     "nights": 7,
+     "cost_per_R": 0.2922,
+     "spread_share": 0.0542,
+     "swap_share": 0.238,
+     "admitted": false
+    }
+   }
+  },
+  "US30": {
+   "range_source": "data/mt5_squad2_2026-12-02/parquet/US30",
+   "design_span": [
+    "2023-06-26",
+    "2024-12-31"
+   ],
+   "bars": {
+    "H4": 1208,
+    "D1": 242
+   },
+   "spread_table": 7.1000000000000005,
+   "spread_fresh_export": 2.5,
+   "fresh_over_table": 0.35,
+   "fresh_flagged": false,
+   "swap_long_price": -10.190000000000001,
+   "swap_short_price": 0.0,
+   "horizons": {
+    "H4": {
+     "range_unit": 108.54999999999927,
+     "nights": 1,
+     "cost_per_R": 0.2247,
+     "spread_share": 0.1308,
+     "swap_share": 0.0939,
+     "admitted": false
+    },
+    "D1": {
+     "range_unit": 366.5499999999993,
+     "nights": 3,
+     "cost_per_R": 0.1221,
+     "spread_share": 0.0387,
+     "swap_share": 0.0834,
+     "admitted": false
+    },
+    "W1": {
+     "range_unit": 905.9000000000015,
+     "nights": 7,
+     "cost_per_R": 0.0944,
+     "spread_share": 0.0157,
+     "swap_share": 0.0787,
+     "admitted": true
+    }
+   }
+  },
+  "US500": {
+   "range_source": "data/mt5_squad2_2026-12-02/parquet/US500",
+   "design_span": [
+    "2023-06-26",
+    "2024-12-31"
+   ],
+   "bars": {
+    "H4": 1208,
+    "D1": 242
+   },
+   "spread_table": 1.5150000000000001,
+   "spread_fresh_export": 0.64,
+   "fresh_over_table": 0.42,
+   "fresh_flagged": false,
+   "swap_long_price": -1.5430000000000001,
+   "swap_short_price": 0.0,
+   "horizons": {
+    "H4": {
+     "range_unit": 16.020000000000437,
+     "nights": 1,
+     "cost_per_R": 0.2855,
+     "spread_share": 0.1891,
+     "swap_share": 0.0963,
+     "admitted": false
+    },
+    "D1": {
+     "range_unit": 49.27500000000009,
+     "nights": 3,
+     "cost_per_R": 0.1554,
+     "spread_share": 0.0615,
+     "swap_share": 0.0939,
+     "admitted": false
+    },
+    "W1": {
+     "range_unit": 131.21000000000004,
+     "nights": 7,
+     "cost_per_R": 0.1054,
+     "spread_share": 0.0231,
+     "swap_share": 0.0823,
+     "admitted": false
+    }
+   }
+  },
+  "USDCAD": {
+   "range_source": "data/mt5_squad_2026-12-02/parquet/USDCAD",
+   "design_span": [
+    "2018-07-03",
+    "2024-12-31"
+   ],
+   "bars": {
+    "H4": 5647,
+    "D1": 2027
+   },
+   "spread_table": 0.00011,
+   "spread_fresh_export": null,
+   "fresh_over_table": null,
+   "fresh_flagged": false,
+   "swap_long_price": 0.0,
+   "swap_short_price": -7.8e-05,
+   "horizons": {
+    "H4": {
+     "range_unit": 0.0024999999999999467,
+     "nights": 1,
+     "cost_per_R": 0.1192,
+     "spread_share": 0.088,
+     "swap_share": 0.0312,
+     "admitted": false
+    },
+    "D1": {
+     "range_unit": 0.00658000000000003,
+     "nights": 3,
+     "cost_per_R": 0.069,
+     "spread_share": 0.0334,
+     "swap_share": 0.0356,
+     "admitted": true
+    },
+    "W1": {
+     "range_unit": 0.016679999999999917,
+     "nights": 7,
+     "cost_per_R": 0.0459,
+     "spread_share": 0.0132,
+     "swap_share": 0.0327,
+     "admitted": true
+    }
+   }
+  },
+  "USDCHF": {
+   "range_source": "data/mt5_squad_2026-12-02/parquet/USDCHF",
+   "design_span": [
+    "2018-07-03",
+    "2024-12-31"
+   ],
+   "bars": {
+    "H4": 5647,
+    "D1": 2027
+   },
+   "spread_table": 9e-05,
+   "spread_fresh_export": null,
+   "fresh_over_table": null,
+   "fresh_flagged": false,
+   "swap_long_price": 0.0,
+   "swap_short_price": -0.00010400000000000001,
+   "horizons": {
+    "H4": {
+     "range_unit": 0.0020700000000000163,
+     "nights": 1,
+     "cost_per_R": 0.1372,
+     "spread_share": 0.087,
+     "swap_share": 0.0502,
+     "admitted": false
+    },
+    "D1": {
+     "range_unit": 0.005150000000000099,
+     "nights": 3,
+     "cost_per_R": 0.0955,
+     "spread_share": 0.035,
+     "swap_share": 0.0606,
+     "admitted": true
+    },
+    "W1": {
+     "range_unit": 0.012980000000000047,
+     "nights": 7,
+     "cost_per_R": 0.07,
+     "spread_share": 0.0139,
+     "swap_share": 0.0561,
+     "admitted": true
+    }
+   }
+  },
+  "USDJPY": {
+   "range_source": "data/mt5_squad_2026-12-02/parquet/USDJPY",
+   "design_span": [
+    "2018-07-03",
+    "2024-12-31"
+   ],
+   "bars": {
+    "H4": 5647,
+    "D1": 2027
+   },
+   "spread_table": 0.011,
+   "spread_fresh_export": null,
+   "fresh_over_table": null,
+   "fresh_flagged": false,
+   "swap_long_price": 0.0,
+   "swap_short_price": -0.0141,
+   "horizons": {
+    "H4": {
+     "range_unit": 0.353999999999985,
+     "nights": 1,
+     "cost_per_R": 0.102,
+     "spread_share": 0.0621,
+     "swap_share": 0.0398,
+     "admitted": false
+    },
+    "D1": {
+     "range_unit": 0.637999999999991,
+     "nights": 3,
+     "cost_per_R": 0.1008,
+     "spread_share": 0.0345,
+     "swap_share": 0.0663,
+     "admitted": false
+    },
+    "W1": {
+     "range_unit": 1.7149999999999963,
+     "nights": 7,
+     "cost_per_R": 0.0704,
+     "spread_share": 0.0128,
+     "swap_share": 0.0576,
+     "admitted": true
+    }
+   }
+  },
+  "USOIL": {
+   "range_source": "data/mt5_squad2_2026-12-02/parquet/USOIL",
+   "design_span": [
+    "2023-06-26",
+    "2024-12-31"
+   ],
+   "bars": {
+    "H4": 1240,
+    "D1": 242
+   },
+   "spread_table": 0.062,
+   "spread_fresh_export": 0.018000000000000002,
+   "fresh_over_table": 0.29,
+   "fresh_flagged": false,
+   "swap_long_price": 0.0,
+   "swap_short_price": -0.0528,
+   "horizons": {
+    "H4": {
+     "range_unit": 0.5675000000000026,
+     "nights": 1,
+     "cost_per_R": 0.3115,
+     "spread_share": 0.2185,
+     "swap_share": 0.093,
+     "admitted": false
+    },
+    "D1": {
+     "range_unit": 1.6049999999999969,
+     "nights": 3,
+     "cost_per_R": 0.176,
+     "spread_share": 0.0773,
+     "swap_share": 0.0987,
+     "admitted": false
+    },
+    "W1": {
+     "range_unit": 3.964500000000001,
+     "nights": 7,
+     "cost_per_R": 0.1245,
+     "spread_share": 0.0313,
+     "swap_share": 0.0932,
+     "admitted": false
+    }
+   }
+  },
+  "USTEC": {
+   "range_source": "data/mt5_squad2_2026-12-02/parquet/USTEC",
+   "design_span": [
+    "2023-06-26",
+    "2024-12-31"
+   ],
+   "bars": {
+    "H4": 1208,
+    "D1": 242
+   },
+   "spread_table": 4.62,
+   "spread_fresh_export": 1.92,
+   "fresh_over_table": 0.42,
+   "fresh_flagged": false,
+   "swap_long_price": -5.992999999999999,
+   "swap_short_price": 0.0,
+   "horizons": {
+    "H4": {
+     "range_unit": 83.47999999999956,
+     "nights": 1,
+     "cost_per_R": 0.1825,
+     "spread_share": 0.1107,
+     "swap_share": 0.0718,
+     "admitted": false
+    },
+    "D1": {
+     "range_unit": 250.82999999999993,
+     "nights": 3,
+     "cost_per_R": 0.1085,
+     "spread_share": 0.0368,
+     "swap_share": 0.0717,
+     "admitted": false
+    },
+    "W1": {
+     "range_unit": 667.5900000000001,
+     "nights": 7,
+     "cost_per_R": 0.0767,
+     "spread_share": 0.0138,
+     "swap_share": 0.0628,
+     "admitted": true
+    }
+   }
+  },
+  "XAGUSD": {
+   "range_source": "data/mt5_squad_2026-12-02/parquet/XAGUSD",
+   "design_span": [
+    "2018-06-28",
+    "2024-12-31"
+   ],
+   "bars": {
+    "H4": 5607,
+    "D1": 2021
+   },
+   "spread_table": 0.037,
+   "spread_fresh_export": null,
+   "fresh_over_table": null,
+   "fresh_flagged": false,
+   "swap_long_price": -0.0054,
+   "swap_short_price": 0.0,
+   "horizons": {
+    "H4": {
+     "range_unit": 0.18499999999999872,
+     "nights": 1,
+     "cost_per_R": 0.4292,
+     "spread_share": 0.4,
+     "swap_share": 0.0292,
+     "admitted": false
+    },
+    "D1": {
+     "range_unit": 0.43700000000000117,
+     "nights": 3,
+     "cost_per_R": 0.2064,
+     "spread_share": 0.1693,
+     "swap_share": 0.0371,
+     "admitted": false
+    },
+    "W1": {
+     "range_unit": 1.1519999999999975,
+     "nights": 7,
+     "cost_per_R": 0.097,
+     "spread_share": 0.0642,
+     "swap_share": 0.0328,
+     "admitted": true
+    }
+   }
+  },
+  "XAUUSD": {
+   "range_source": "data/mt5_squad_2026-12-02/parquet/XAUUSD",
+   "design_span": [
+    "2014-01-14",
+    "2024-12-31"
+   ],
+   "bars": {
+    "H4": 12659,
+    "D1": 3369
+   },
+   "spread_table": 0.2,
+   "spread_fresh_export": null,
+   "fresh_over_table": null,
+   "fresh_flagged": false,
+   "swap_long_price": -0.452,
+   "swap_short_price": 0.0,
+   "horizons": {
+    "H4": {
+     "range_unit": 6.100999999999885,
+     "nights": 1,
+     "cost_per_R": 0.1396,
+     "spread_share": 0.0656,
+     "swap_share": 0.0741,
+     "admitted": false
+    },
+    "D1": {
+     "range_unit": 15.223999999999933,
+     "nights": 3,
+     "cost_per_R": 0.1153,
+     "spread_share": 0.0263,
+     "swap_share": 0.0891,
+     "admitted": false
+    },
+    "W1": {
+     "range_unit": 40.05400000000009,
+     "nights": 7,
+     "cost_per_R": 0.089,
+     "spread_share": 0.01,
+     "swap_share": 0.079,
+     "admitted": true
+    }
+   }
+  },
+  "XNGUSD": {
+   "range_source": "data/mt5_squad2_2026-12-02/parquet/XNGUSD",
+   "design_span": [
+    "2023-06-26",
+    "2024-12-31"
+   ],
+   "bars": {
+    "H4": 1240,
+    "D1": 242
+   },
+   "spread_table": 0.023850000000000003,
+   "spread_fresh_export": 0.0334,
+   "fresh_over_table": 1.4,
+   "fresh_flagged": false,
+   "swap_long_price": 0.0,
+   "swap_short_price": -0.02197,
+   "horizons": {
+    "H4": {
+     "range_unit": 0.03189999999999982,
+     "nights": 1,
+     "cost_per_R": 2.184,
+     "spread_share": 1.4953,
+     "swap_share": 0.6887,
+     "admitted": false
+    },
+    "D1": {
+     "range_unit": 0.10634999999999972,
+     "nights": 3,
+     "cost_per_R": 1.0683,
+     "spread_share": 0.4485,
+     "swap_share": 0.6197,
+     "admitted": false
+    },
+    "W1": {
+     "range_unit": 0.2642,
+     "nights": 7,
+     "cost_per_R": 0.7626,
+     "spread_share": 0.1805,
+     "swap_share": 0.5821,
+     "admitted": false
+    }
+   }
+  }
+ }
+}

@@ -29,6 +29,16 @@ The scan is `reviews/v2-round2-2026-12/cost_scan.py`. Everything in this section
 
 A candidate family earns a round-2 card only if gate 1 (above) and gate 2 both admit it on the instruments it needs. If nothing clears, the death is recorded here and no trial is spent.
 
-## 4. Scan result
+## 4. Scan result (appended after the rule was committed at `6c5c1b4`)
 
-Pending. This section is empty in the commit that fixes the rule; the numbers are appended after the scan runs.
+The scan admitted 28 of 63 (symbol, horizon) pairs; the full table is `reviews/v2-round2-2026-12/outputs/cost_scan.json`. The headline numbers follow.
+
+Crypto clears with room to spare at the horizons the literature names. BTCUSD costs 0.087 R at daily and 0.048 R weekly; ETHUSD costs 0.047 R daily and 0.022 R weekly — and that is with the worst side's financing included (longs pay about 14.4 and 0.41 price units a night; shorts pay nothing). Both fail at H4 (0.156 and 0.109 R), so the lane is daily-to-weekly or nothing, which matches the one-to-four-week horizon in Liu and Tsyvinski anyway.
+
+The cheap FX majors all clear weekly: every one of the eleven FX and metal instruments is admitted at the weekly horizon (EURUSD 0.036 R, GBPUSD 0.012 R, the dearest being XAGUSD at 0.097 R), and seven of them clear daily as well. The cross-sectional weekly ranking therefore has its full universe.
+
+Indices and energies mostly die. UK100, US500, USOIL, UKOIL and XNGUSD are out at every horizon (XNGUSD costs 0.76 R even weekly); DE30, US30 and USTEC scrape in at weekly only — but on eighteen design months, which section 1 already named as too thin to lock parameters on. The index lane is therefore not carded in round 2.
+
+The cross-check column showed no flag: the fresh export's current-regime spreads are at or below the measured table on every admitted instrument (BTCUSD trades today at roughly a third of its 2021–2024 median spread), so the table is the conservative side.
+
+**Both gates admit two families: crypto time-series momentum on BTCUSD and ETHUSD at daily-to-weekly horizons, and weekly cross-sectional momentum on the eleven cheap FX and metal instruments.** Those two, and nothing else, proceed to the round-2 card.
