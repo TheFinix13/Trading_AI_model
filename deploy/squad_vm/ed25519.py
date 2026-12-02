@@ -1,7 +1,7 @@
 """Ed25519 signature VERIFICATION through PyNaCl (libsodium), a maintained library: this package carries no signature mathematics of its own.
 
-The VM holds only PUBLIC keys. There is no signing function in this package and none in the PC bundle's code (the owner's tool lives in
-agent_explore/deploy/owner/owner_ed25519.py on the Mac; the tests sign with a published TEST seed in tests/squad_vm/signing.py). The
+The VM holds only PUBLIC keys. There is no signing function in this package (the Squad owner's tool lives in
+deploy/squad_owner/owner_sign.py and is run on the Mac only; the tests sign with a published TEST seed in tests/squad_vm/signing.py). The
 library is imported on first use, so the package still imports where it is absent, and then every approval fails closed with
 ``SignatureLibraryMissing`` (reported by ``SignedApprovals`` as a taint: nothing is cleared).
 

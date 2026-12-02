@@ -23,18 +23,17 @@ Nothing here imports `agent/live/*` (v1) or `agent_explore/*` (the explorer). Th
 1. Clone/pull this repo (branch `product`) and the platform: either set `SQUAD_PLATFORM_ROOT` to a `platform2026` checkout, or
    place one at `deploy/platform2026`. `pip install MetaTrader5 numpy pynacl`.
 2. Copy `squad.example.json` to `C:\MT5-SQUAD\squad_run\squad.json`; put the owner key id in `approver_key_id`.
-3. On the Mac: create the Squad owner key (`agent_explore/deploy/owner/owner_ed25519.py`, a NEW key pair for the squad), sign the
-   first approval (purpose `SQUAD-DEMO approval`, sleeves `["squad"]`, terminal `C:\MT5-SQUAD\terminal64.exe`, ≤31 days, a written
-   reason). Copy `approver_public_key.hex` and `squad_approvals.json` into the run folder. The private key never leaves the Mac.
-4. On the PC, in the session that will run it, TYPE (never store):
-   `SQUAD_EXPECTED_LOGIN`, `SQUAD_V1_LOGIN`, `SQUAD_EXPLORE_LOGIN`, `SQUAD_REAL_LOGIN` (all four, pairwise distinct),
-   and `SQUAD_APPROVER_KEY_ID` (the public key id again).
-5. Open the squad terminal by hand, log in once (the terminal keeps ONE saved login), click **Algo Trading ON**.
-6. `python -m deploy.squad_vm.preflight --config C:\MT5-SQUAD\squad_run\squad.json` — all lines must PASS.
-7. Dry run first (G4): `python scripts\run_squad_vm.py --config ...\squad.json` (add `--once` for a single cycle).
-8. Orders (G5), only after the Sol review and a green dry run:
-   `set SQUAD_ALLOW_ORDERS=I_AM_SURE_SEND_SQUAD_DEMO_ORDERS`, `set SQUAD_ATTEST_DEDICATED_TERMINAL=ONE_SAVED_LOGIN_NO_MANUAL_POSITIONS`,
-   then the same command with `--send-orders`.
+3. On the Mac: create the Squad owner key and sign the first approval with the Squad's OWN tool,
+   `deploy/squad_owner/owner_sign.py` (`keygen`, then `pack`): it signs the squad payload (purpose `SQUAD-DEMO approval`,
+   terminal `C:\MT5-SQUAD\terminal64.exe`, ≤31 days, a written reason) and verifies the two files exactly as the PC will.
+   Copy `approver_public_key.hex` and `squad_approvals.json` into the run folder. The private key never leaves the Mac.
+4. Open the squad terminal by hand, log in once (the terminal keeps ONE saved login), click **Algo Trading ON**.
+5. Start with `powershell -ExecutionPolicy Bypass -File deploy\squad_vm\start_squad.ps1` — it asks for the four full logins and
+   the key id at the keyboard (typed each run, never stored), runs the preflight, and starts the runner only on an all-PASS.
+   `-Once` runs a single cycle (the G3 connect check); the default is a dry run (G4); `-SendOrders` (G5, only after the Sol review
+   and a green dry run) also asks for the arm phrase and the dedicated-terminal attestation.
+
+The full gate-by-gate walk, with the owner's Mac steps, is `GO_LIVE_CHECKLIST.md` next to this file.
 
 ## Stopping
 
