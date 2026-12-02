@@ -45,7 +45,10 @@ SPECS = SP.build_specs()
 SPREAD_CSV = OUT / "spread_by_hour_round2.csv"
 
 M1_PATHS = {s: BIN / f"{s}_D1.parquet" for s in SP.CRYPTOS}
-M2_PATHS = {s: SQ1 / f"{s}_D1.parquet" for s in SP.FX_METALS}
+# Amendment 1: USDJPY and XAGUSD are burnt from 2023-01-01 (burnt_spans.json), inside the
+# design span, so they leave the M2 universe before its first run. Nine instruments remain.
+M2_BURNT_OUT = ("USDJPY", "XAGUSD")
+M2_PATHS = {s: SQ1 / f"{s}_D1.parquet" for s in SP.FX_METALS if s not in M2_BURNT_OUT}
 
 FAMILIES = {
     "M1": dict(paths=M1_PATHS, start="2019-01-01", strategy_id="round2_crypto_tsmom"),
