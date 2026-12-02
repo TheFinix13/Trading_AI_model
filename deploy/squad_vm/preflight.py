@@ -61,9 +61,15 @@ def checks(cfg: SquadConfig, env: dict) -> list[tuple[str, bool, str]]:
         for b in cfg.symbols:
             bars = w.reader.closed_bars(cfg.broker_symbol(b), "H4", int(cfg.warmup_bars.get("H4", 1000)))
             add(f"warmup_{b}", len(bars) >= 250, f"{len(bars)} closed H4 bars")
-        add("no_pending_orders", not w.reader.orders_raw(), "pending orders this runner did not place")
-        foreign = [p for p in w.mt5port.positions() if p.sleeve_id != "squad"]
-        add("no_foreign_positions", not foreign, f"{len(foreign)} found" if foreign else "the terminal is the Squad's alone")
+        pending = w.reader.orders_raw()
+        add("no_pending_orders", pending is not None and not pending,
+            "unreadable" if pending is None else "pending orders this runner did not place")
+        from .runner import foreign_of, snapshot_book
+        book = snapshot_book(w)
+        foreign = foreign_of(book) if book is not None else []
+        add("no_foreign_positions", book is not None and not foreign,
+            "the position book is unreadable" if book is None else
+            (f"{len(foreign)} found" if foreign else "the terminal is the Squad's alone"))
     finally:
         disconnect_port(w.mt5port)
     return out

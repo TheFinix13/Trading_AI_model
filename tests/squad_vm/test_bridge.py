@@ -28,8 +28,11 @@ def ctx(position=None):
 
 # ------------------------------------------------------------------ a scripted stand-in for the squad engine
 class FakeTrade:
+    """Production field names ONLY (entry_price, stop_price, tp_price): the Sol review caught a lookalike fake hiding a bridge
+    that read a field the real Trade does not have."""
+
     def __init__(self, entry, stop, direction="long", tp=None):
-        self.entry_price, self.stop_price, self.take_profit = entry, stop, tp
+        self.entry_price, self.stop_price, self.tp_price = entry, stop, tp
         self.direction = SimpleNamespace(value=direction)
 
 

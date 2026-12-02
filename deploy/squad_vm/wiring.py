@@ -111,6 +111,9 @@ def check_start_conditions(cfg: SquadConfig, env: Mapping, *, send_orders: bool)
         raise StartRefused("refusing to start inside a test run or with a no-MT5 variable set")
     if send_orders and env.get(ENV_ALLOW_ORDERS) != ALLOW_ORDERS_VALUE:
         raise StartRefused(f"sending orders needs {ENV_ALLOW_ORDERS} set to its confirmation value; the default is a dry run")
+    if send_orders and not cfg.alerts_path:
+        raise StartRefused("an orders run needs alerts_path set in the configuration: when the loop stops with a position open, "
+                           "a human must hear about it from a file the alert policy watches, not only from a local journal")
     disk = cfg.run_dir_fs_problem()
     if disk:
         raise StartRefused(f"run folder refused: {disk}")
@@ -145,6 +148,7 @@ def build(cfg: SquadConfig, env: Mapping | None = None, *, send_orders: bool = F
                            f"{datetime.fromtimestamp(news.loaded_until, tz=timezone.utc):%Y-%m-%d}): refresh the three CSVs "
                            "in deploy/squad_vm/data/calendars or point news_calendar_dir at a fresh folder")
     limits = RiskLimits(kill_switch_path=cfg.kill_file,
+                        daily_dd_frac=cfg.daily_dd_frac, monthly_dd_frac=cfg.monthly_dd_frac, peak_dd_frac=cfg.peak_dd_frac,
                         require_broker_margin=True, require_broker_specs=True, require_news_calendar=True)
     governor = RiskGovernor(limits, catalog, news, state_path=cfg.state_path,
                             first_run=not os.path.exists(cfg.state_path))

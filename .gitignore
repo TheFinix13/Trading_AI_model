@@ -92,3 +92,6 @@ platform.toml
 # Session claim files (ephemeral coordination state — see brain-box agents/concurrent-session-safety.md)
 .sessions/*
 !.sessions/README.md
+
+# Two-agent review working files (kept local per review protocol)
+.agent-reviews/

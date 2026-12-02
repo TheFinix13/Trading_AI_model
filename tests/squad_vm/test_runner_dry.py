@@ -96,9 +96,87 @@ def test_wrong_login_refused_at_start(tmp_path, cfg, env, calendars):
 
 def test_orders_run_requires_dedicated_attestation(tmp_path, cfg, env, calendars):
     cfg, env, fake = setup(tmp_path, cfg, env, calendars)
+    cfg = dataclasses.replace(cfg, alerts_path=os.path.join(cfg.run_dir, "alerts.jsonl"))
     env[C.ENV_ALLOW_ORDERS] = C.ALLOW_ORDERS_VALUE                # armed, but no typed attestation
     with pytest.raises(StartRefused, match="attestation"):
         run(cfg, env, send_orders=True, mt5_module=fake, terminal_running=lambda p: True, max_cycles=1)
+
+
+def test_bar_cursor_persisted_and_outage_replayed(tmp_path, cfg, env, calendars):
+    """A restart replays the closed bars it missed (the Sol review: skipping to the latest bar silently loses paper exits)."""
+    cfg, env, fake = setup(tmp_path, cfg, env, calendars)
+    code = run(cfg, env, send_orders=False, mt5_module=fake, terminal_running=lambda p: True,
+               sleep_fn=lambda s: fake.advance(FakeMT5.TIMEFRAME_H4), max_cycles=2)
+    assert code == 0
+    cur = json.loads(Path(cfg.run_dir, "bar_cursor.json").read_text())
+    t_before = cur["EURUSD"]
+    for _ in range(5):                                            # five H4 bars close while the runner is down
+        fake.advance(FakeMT5.TIMEFRAME_H4)
+    code = run(cfg, env, send_orders=False, mt5_module=fake, terminal_running=lambda p: True,
+               sleep_fn=lambda s: None, max_cycles=1)
+    assert code == 0
+    lines = [json.loads(x) for x in Path(cfg.heartbeat_path).read_text().splitlines()]
+    last_cycle = [x for x in lines if x["note"] == "cycle"][-1]
+    assert last_cycle["bars_fed"] == 5, "every missed bar was replayed, oldest first"
+    assert json.loads(Path(cfg.run_dir, "bar_cursor.json").read_text())["EURUSD"] == t_before + 5 * H4
+
+
+def test_kill_flatten_failure_reports_and_exits_nonzero(tmp_path, cfg, env, calendars, monkeypatch):
+    """If a KILL-triggered close cannot empty the book, the runner must say so (exit 4, critical alert), never 'closed N'."""
+    import deploy.squad_vm.runner as R
+    cfg, env, fake = setup(tmp_path, cfg, env, calendars)
+    open(cfg.kill_file, "w").write("stop")                        # KILL present from the first cycle
+    monkeypatch.setattr(R, "flatten_squad", lambda w, attempts=3: ([(42, False, "mocked close failure")],
+                                                                   [__import__("types").SimpleNamespace(ticket=42)], True))
+    # the KILL check runs before start refuses on an existing kill file, so bypass the start check by removing it there only
+    real_exists = os.path.exists
+    calls = {"n": 0}
+
+    def exists(p):
+        if p == cfg.kill_file:
+            calls["n"] += 1
+            return calls["n"] > 1                                 # absent for the start check, present for the loop
+        return real_exists(p)
+
+    monkeypatch.setattr(os.path, "exists", exists)
+    code = run(cfg, env, send_orders=False, mt5_module=fake, terminal_running=lambda p: True,
+               sleep_fn=lambda s: None, max_cycles=3)
+    assert code == 4
+    notes = [json.loads(x)["note"] for x in Path(cfg.heartbeat_path).read_text().splitlines()]
+    assert "kill_exit_failed" in notes
+
+
+def test_kill_with_unreadable_book_never_reports_verified_empty(tmp_path, cfg, env, calendars, monkeypatch):
+    """The adapter converts a FAILED positions_get (None) into an empty list, so the KILL verification must use the RAW read:
+    an unreadable book exits 4 (unverified), never 0 ('verified empty') — Sol review, second pass."""
+    cfg, env, fake = setup(tmp_path, cfg, env, calendars)
+    open(cfg.kill_file, "w").write("stop")
+    real_exists = os.path.exists
+    calls = {"n": 0}
+
+    def exists(p):
+        if p == cfg.kill_file:
+            calls["n"] += 1
+            return calls["n"] > 1
+        return real_exists(p)
+
+    monkeypatch.setattr(os.path, "exists", exists)
+    fake.positions_none = True                                    # every positions_get fails from the start of the loop
+    code = run(cfg, env, send_orders=False, mt5_module=fake, terminal_running=lambda p: True,
+               sleep_fn=lambda s: None, max_cycles=3)
+    assert code == 4
+    lines = [json.loads(x) for x in Path(cfg.heartbeat_path).read_text().splitlines()]
+    failed = [x for x in lines if x["note"] == "kill_exit_failed"]
+    assert failed and failed[0]["verified"] is False
+
+
+def test_corrupt_bar_cursor_refuses_start(tmp_path, cfg, env, calendars):
+    cfg, env, fake = setup(tmp_path, cfg, env, calendars)
+    os.makedirs(cfg.run_dir, exist_ok=True)
+    Path(cfg.run_dir, "bar_cursor.json").write_text("{not json")
+    with pytest.raises(StartRefused, match="cursor"):
+        run(cfg, env, send_orders=False, mt5_module=fake, terminal_running=lambda p: True,
+            sleep_fn=lambda s: None, max_cycles=1)
 
 
 def test_stale_calendar_refuses_start(tmp_path, cfg, env):

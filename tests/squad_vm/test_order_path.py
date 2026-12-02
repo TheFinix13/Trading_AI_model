@@ -51,6 +51,7 @@ def setup(tmp_path, cfg, env, calendars, *, send_orders=True, approve_days=14, w
           login=7412345002, cap=None):
     kid = key_id(signing.public_key())
     cfg = dataclasses.replace(cfg, approver_key_id=kid, news_calendar_dir=calendars,
+                              alerts_path=os.path.join(cfg.run_dir, "alerts.jsonl"),
                               **({"daily_order_cap": cap} if cap else {}))
     env = dict(env, **{C.ENV_APPROVER_KEY_ID: kid})
     if send_orders:
@@ -193,7 +194,124 @@ def test_dry_run_sends_nothing_and_records_everything(tmp_path, cfg, env, calend
 
 def test_sending_orders_without_the_env_value_refuses_at_start(tmp_path, cfg, env, calendars):
     kid = key_id(signing.public_key())
-    cfg = dataclasses.replace(cfg, approver_key_id=kid, news_calendar_dir=calendars)
+    cfg = dataclasses.replace(cfg, approver_key_id=kid, news_calendar_dir=calendars,
+                              alerts_path=os.path.join(cfg.run_dir, "alerts.jsonl"))
     env = dict(env, **{C.ENV_APPROVER_KEY_ID: kid})               # no SQUAD_ALLOW_ORDERS
     with pytest.raises(StartRefused):
         build(cfg, env, send_orders=True, mt5_module=FakeMT5({}), terminal_running=lambda p: True)
+
+
+def test_orders_run_without_external_alert_sink_refuses_at_start(tmp_path, cfg, env, calendars):
+    kid = key_id(signing.public_key())
+    cfg = dataclasses.replace(cfg, approver_key_id=kid, news_calendar_dir=calendars)   # alerts_path left empty
+    env = dict(env, **{C.ENV_APPROVER_KEY_ID: kid, C.ENV_ALLOW_ORDERS: C.ALLOW_ORDERS_VALUE})
+    with pytest.raises(StartRefused, match="alerts_path"):
+        build(cfg, env, send_orders=True, mt5_module=FakeMT5({}), terminal_running=lambda p: True)
+
+
+# ------------------------------------------------------------------ the Sol-review fixes (2026-12-02)
+def test_ambiguous_send_keeps_the_cap_slot(tmp_path, cfg, env, calendars):
+    """An order the broker ACCEPTED but whose position cannot be identified (the adapter returns position_unidentified and stops)
+    must spend its cap slot, never free it: a freed slot plus a live unidentified order would allow an eleventh daily order."""
+    w, fake, rates = setup(tmp_path, cfg, env, calendars)
+    fake.identifier_offset = 777                                  # the position id no longer matches: identification fails
+    engine = engine_for(w, rates, OneShot(("EURUSD",)))
+    feed(w, fake, engine)
+    assert fake.n_orders == 1, "the order WAS sent"
+    assert w.cap.count() == 1, "the slot stays spent for the ambiguous send"
+
+
+def test_unreadable_position_book_refuses_entries(tmp_path, cfg, env, calendars):
+    w, fake, rates = setup(tmp_path, cfg, env, calendars)
+    fake.positions_none = True                                    # positions_get returns None: a FAILED read, not an empty book
+    engine = engine_for(w, rates, OneShot(("EURUSD",)))
+    feed(w, fake, engine)
+    assert fake.n_orders == 0
+    assert "gate_book_unreadable" in [c for c, _ in w.port.refusals]
+
+
+def test_entries_blocked_flag_refuses_entries_but_not_exits(tmp_path, cfg, env, calendars):
+    w, fake, rates = setup(tmp_path, cfg, env, calendars)
+    engine = engine_for(w, rates, OneShot(("EURUSD",)))
+    feed(w, fake, engine)
+    assert fake.n_orders == 1 and len(fake.positions) == 1
+    w.port.entries_blocked = "unprotected position found (test)"
+    ticket = fake.positions[0].ticket
+    assert w.port.close(ticket).ok, "an exit is never blocked by the entries-blocked flag"
+
+
+def test_tighter_drawdown_limits_reach_the_governor(tmp_path, cfg, env, calendars):
+    cfg = dataclasses.replace(cfg, daily_dd_frac=0.02, monthly_dd_frac=0.04, peak_dd_frac=0.08)
+    w, fake, rates = setup(tmp_path, cfg, env, calendars)
+    assert (w.governor.limits.daily_dd_frac, w.governor.limits.monthly_dd_frac, w.governor.limits.peak_dd_frac) == (0.02, 0.04, 0.08)
+
+
+def test_unprotected_position_restored_or_entries_blocked(tmp_path, cfg, env, calendars):
+    """Every Squad position must carry a broker-side stop. One stripped by hand is restored DISTANCE-anchored to the real fill
+    (the paper book's absolute level could widen the approved risk when the fill differed — Sol review, second pass); when no
+    paper reference exists, entries stay blocked and the critical alert stands."""
+    from types import SimpleNamespace
+    from deploy.squad_vm.runner import guard_stops, snapshot_book
+    w, fake, rates = setup(tmp_path, cfg, env, calendars)
+    engine = engine_for(w, rates, OneShot(("EURUSD",)))
+    feed(w, fake, engine)
+    assert len(fake.positions) == 1 and fake.positions[0].sl > 0
+    real_entry = float(fake.positions[0].price_open)
+    fake.positions[0].sl = 0.0                                    # someone removed the stop in the terminal
+    paper = SimpleNamespace(open_trades={"EURUSD": SimpleNamespace(
+        trade=SimpleNamespace(entry_price=1.1000, stop_price=1.0950))})    # approved DISTANCE: 50 pips
+    assert guard_stops(w, paper, snapshot_book(w)) is None, "the stop was restored"
+    assert fake.positions[0].sl == pytest.approx(real_entry - 0.0050), \
+        "the restored stop is the approved distance from the REAL fill, not the paper's absolute level"
+    fake.positions[0].sl = 0.0
+    why = guard_stops(w, SimpleNamespace(open_trades={}), snapshot_book(w))   # no paper reference: nothing to restore from
+    assert why and "unprotected" in why
+    assert any(a["code"] == "unprotected_position" for a in w.alerts.sent)
+    fake.positions[0].sl = real_entry - 0.0050
+    assert "could not be read" in (guard_stops(w, paper, None) or ""), "a None snapshot can never count as protected"
+
+
+def test_gate_rejects_second_position_on_same_symbol_independently(tmp_path, cfg, env, calendars):
+    """The gate's own snapshot catches an entry the platform engine approved against a falsely empty book (Sol review, final
+    pass): one position per symbol, checked at the LAST stop before the adapter, from a verified read."""
+    from plat26.models import OrderRequest
+    w, fake, rates = setup(tmp_path, cfg, env, calendars)
+    engine = engine_for(w, rates, OneShot(("EURUSD",)))
+    feed(w, fake, engine)
+    assert len(fake.positions) == 1
+    req = OrderRequest(client_id="dup1", symbol="EURUSDm", side=1, lots=0.01, stop_distance=0.0050,
+                       target_distance=None, sleeve_id="squad", risk_usd=5.0)
+    res = w.port.place(req)                                       # straight at the gate, as a confused engine would
+    assert not res.ok and res.code == "gate_position_exists"
+    assert fake.n_orders == 1, "nothing further reached the terminal"
+
+
+def test_gate_rejects_more_open_positions_than_symbols(tmp_path, cfg, env, calendars):
+    from types import SimpleNamespace
+    from plat26.models import OrderRequest
+    w, fake, rates = setup(tmp_path, cfg, env, calendars)        # cfg trades ONE symbol: one open position is the maximum
+    fake.positions.append(SimpleNamespace(ticket=900, symbol="GBPUSDm", type=0, volume=0.01, price_open=1.25,
+                                          sl=1.245, tp=0.0, time=1_700_000_000, swap=0.0,
+                                          comment="p26:squad:x1", identifier=900, magic=SQUAD_MAGIC))
+    req = OrderRequest(client_id="over1", symbol="EURUSDm", side=1, lots=0.01, stop_distance=0.0050,
+                       target_distance=None, sleeve_id="squad", risk_usd=5.0)
+    res = w.port.place(req)
+    assert not res.ok and res.code == "gate_max_open"
+    assert fake.n_orders == 0
+
+
+def test_target_distance_comes_from_the_production_tp_field(tmp_path, cfg, env, calendars):
+    """The production Trade's field is tp_price (the Sol review found the bridge reading a name that does not exist, so every
+    target was silently dropped). Pin the translation against the REAL dataclass, not a lookalike."""
+    from datetime import datetime, timezone as _tz
+    from agent.squad.order_bridge import _trade_levels
+    from agent.squad.paper_broker import OpenPaperTrade
+    from agent.types import Direction, Setup, Trade
+    setup_ = Setup.__new__(Setup)                                 # the levels do not read the Setup; only the prices matter here
+    t = Trade(setup=setup_, direction=Direction.LONG, entry_time=datetime(2026, 1, 1, tzinfo=_tz.utc),
+              entry_price=1.1000, stop_price=1.0950, tp_price=1.1100, lot_size=0.01)
+    ot = OpenPaperTrade(trade=t, agent_id="isagi", symbol="EURUSD", source_conviction=0.5, source_regime_fit=0.5,
+                        source_sl_pips=50.0, source_atr_pips=None, source_h1_swing_pips=None, source_tick_id=1,
+                        target_hold_hours=24.0)
+    entry, stop, tp = _trade_levels(ot)
+    assert (entry, stop, tp) == (1.1000, 1.0950, 1.1100)

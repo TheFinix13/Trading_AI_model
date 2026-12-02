@@ -28,11 +28,17 @@ from plat26.models import OrderRequest, OrderResult  # noqa: E402
 from plat26.port import BrokerPort  # noqa: E402
 
 from .approvals import SignedApprovals  # noqa: E402
+from .book import snapshot, squad_of  # noqa: E402
 from .caps import CapLedger  # noqa: E402
 from .config import ALLOW_ORDERS_VALUE, ENV_ALLOW_ORDERS, SquadConfig  # noqa: E402
 from .identity import identity_problem  # noqa: E402
 
 SLEEVE_ID = "squad"
+
+# Result codes from the platform adapter after which an order MAY exist even though ok is False: "position_unidentified" is an
+# ACCEPTED order whose position could not be pinned (the adapter stops and writes the order-in-doubt marker), and "retcode_?" is
+# order_send returning None (the terminal may have sent before dying). Their cap slots are committed, never released.
+AMBIGUOUS_SEND_CODES = frozenset({"position_unidentified", "retcode_?"})
 
 
 class SquadGatePort(BrokerPort):
@@ -47,6 +53,7 @@ class SquadGatePort(BrokerPort):
         self.approvals, self.cap, self.alerts, self.clock = approvals, cap, alerts, clock
         self.kill_exists, self.send_orders = kill_exists, bool(send_orders)
         self.refusals: list[tuple[str, str]] = []          # (code, client_id), for the runner's cycle report
+        self.entries_blocked: str | None = None            # set by the runner (e.g. an unprotected position was found): entries refuse, exits pass
 
     # ------------------------------------------------------------------ helpers
     def _identity(self) -> str | None:
@@ -62,10 +69,34 @@ class SquadGatePort(BrokerPort):
             return self._refuse(req, "gate_unknown_sleeve", f"this gate clears only the '{SLEEVE_ID}' sleeve")
         if self.kill_exists():
             return self._refuse(req, "gate_kill_file", "the kill file is present: no new entries")
+        if self.entries_blocked:
+            return self._refuse(req, "gate_entries_blocked", self.entries_blocked)
         bad = self._identity()
         if bad:
             self.alerts.alert("critical", f"gate_{bad}", "entry refused: the terminal is not the Squad demo")
             return self._refuse(req, f"gate_{bad}", "account, server, trade mode or terminal is not the Squad demo")
+        # the gate's OWN exposure check, independent of the platform engine's sizing reads (Sol review, final pass): the platform
+        # engine's internal positions() calls inherit the adapter's failed-read-becomes-empty conversion, so an engine that sized
+        # an entry against a falsely empty book must be caught HERE, from one verified snapshot. A failed read refuses; a Squad
+        # position already on the symbol refuses (one position per sleeve and symbol is both engines' rule); more open Squad
+        # positions than traded symbols refuses outright.
+        book = snapshot(self.reader)
+        try:
+            orders_ok = self.reader.orders_raw() is not None
+        except Exception:                                               # noqa: BLE001
+            orders_ok = False
+        if book is None or not orders_ok:
+            self.alerts.alert("critical", "gate_book_unreadable", "positions or pending orders could not be read: entry refused")
+            return self._refuse(req, "gate_book_unreadable", "the position book could not be read; exposure is unknown")
+        mine = squad_of(book)
+        if any(p.symbol == req.symbol for p in mine):
+            self.alerts.alert("critical", "gate_position_exists",
+                              f"an entry on {req.symbol} was asked for while a Squad position is already open on it")
+            return self._refuse(req, "gate_position_exists", "one position per symbol: the Squad already holds this symbol")
+        if len(mine) >= len(self.cfg.symbols):
+            self.alerts.alert("critical", "gate_max_open",
+                              f"{len(mine)} Squad positions are open, the maximum for {len(self.cfg.symbols)} traded symbols")
+            return self._refuse(req, "gate_max_open", "the Squad already holds its maximum number of positions")
         try:
             acct = self.inner.account()
         except Exception as exc:                                        # noqa: BLE001 — a failed read refuses the entry, never guesses
@@ -90,13 +121,19 @@ class SquadGatePort(BrokerPort):
             return self._refuse(req, "gate_daily_cap", "the day's order cap is reached")
         try:
             res = self.inner.place(req)
-        except Exception:
-            self.cap.release(rid)
+        except Exception as exc:                            # noqa: BLE001 — an exception AFTER order_send (the adapter's post-send
+            # identity check can raise) means the order MAY exist: the slot stays spent. A reservation is never released on doubt.
+            self.alerts.alert("critical", "gate_send_ambiguous",
+                              f"place raised {type(exc).__name__}: the order may exist; the cap slot stays spent")
             raise
-        if res.ok:
+        if res.ok or res.code in AMBIGUOUS_SEND_CODES:
+            # ok: the order exists. Ambiguous: the broker accepted (or may have accepted) an order the adapter could not pin to a
+            # position — it counts against the cap exactly like a sent order, never freeing a slot a real order is using.
             self.cap.commit(rid)
+            if not res.ok:
+                self.alerts.alert("critical", "gate_send_ambiguous", f"{res.code}: {res.message[:150]}")
         else:
-            self.cap.release(rid)
+            self.cap.release(rid)                           # a definite pre-send veto or an explicit broker rejection: nothing was sent
         return res
 
     # exits and protective modifies: identity only, never the cap or the approval

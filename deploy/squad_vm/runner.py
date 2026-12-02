@@ -32,6 +32,7 @@ from plat26.allocator import Allocator, AllocatorConfig  # noqa: E402
 from plat26.clock import SystemClock  # noqa: E402
 from plat26.engine import Engine  # noqa: E402
 
+from .book import foreign_of, snapshot, squad_of  # noqa: E402
 from .config import ATTEST_DEDICATED_VALUE, ENV_ATTEST_DEDICATED, SquadConfig  # noqa: E402
 from .identity import identity_problem  # noqa: E402
 from .locks import InstanceLock, LockBusy  # noqa: E402
@@ -40,6 +41,7 @@ from .wiring import SQUAD_MAGIC, StartRefused, Wiring, build, rates_from_ticks, 
 
 SLEEVE_ID = "squad"
 IDENTITY_FAILURES_TO_STOP = 3
+CATCHUP_BARS = 64                                 # closed H4 bars fetched per cycle: ~10 days of catch-up after an outage
 
 
 # --------------------------------------------------------------------------- helpers
@@ -60,24 +62,33 @@ def heartbeat(w: Wiring, note: str, extra: dict | None = None) -> None:
         os.fsync(fh.fileno())
 
 
-def squad_positions(w: Wiring) -> list:
-    return [p for p in w.mt5port.positions() if p.sleeve_id == SLEEVE_ID]
+def snapshot_book(w: Wiring) -> list | None:
+    """The cycle's one book snapshot (see deploy/squad_vm/book.py for the discipline)."""
+    return snapshot(w.reader)
 
 
-def foreign_positions(w: Wiring) -> list:
-    return [p for p in w.mt5port.positions() if p.sleeve_id != SLEEVE_ID]
-
-
-def flatten_squad(w: Wiring) -> list[tuple[int, bool, str]]:
-    """Close every position that is the Squad's. Returns (ticket, ok, code) per attempt; never raises on a single failure."""
-    out = []
-    for p in squad_positions(w):
-        try:
-            r = w.port.close(p.ticket)
-            out.append((p.ticket, r.ok, r.code))
-        except Exception as exc:                                       # noqa: BLE001 — keep closing the rest, then report
-            out.append((p.ticket, False, f"{type(exc).__name__}: {exc}"))
-    return out
+def flatten_squad(w: Wiring, *, attempts: int = 3) -> tuple[list[tuple[int, bool, str]], list, bool]:
+    """Close every position that is the Squad's and VERIFY the book is empty, retrying up to ``attempts`` times. Returns
+    (per-attempt results, positions still open at the last readable snapshot, verified). ``verified`` is True only when the FINAL
+    snapshot both answered and was empty of Squad positions; each loop iteration closes from the SAME snapshot it checked."""
+    out: list[tuple[int, bool, str]] = []
+    for _ in range(max(1, attempts)):
+        book = snapshot_book(w)
+        if book is None:
+            return out, [], False
+        open_now = squad_of(book)
+        if not open_now:
+            return out, [], True
+        for p in open_now:
+            try:
+                r = w.port.close(p.ticket)
+                out.append((p.ticket, r.ok, r.code))
+            except Exception as exc:                                   # noqa: BLE001 — keep closing the rest, then report
+                out.append((p.ticket, False, f"{type(exc).__name__}: {exc}"))
+    book = snapshot_book(w)
+    if book is None:
+        return out, [], False
+    return out, squad_of(book), True
 
 
 def dedicated_terminal_problem(w: Wiring) -> str | None:
@@ -90,21 +101,96 @@ def dedicated_terminal_problem(w: Wiring) -> str | None:
         pending = w.reader.orders_raw()
     except Exception as exc:                                           # noqa: BLE001
         return f"pending orders unreadable: {type(exc).__name__}"
+    if pending is None:                                                # a FAILED read is not an empty book
+        return "the pending-order book could not be read (orders_get returned None)"
     if pending:
         return f"the terminal holds {len(pending)} pending order(s) this runner did not place"
-    foreign = foreign_positions(w)
+    book = snapshot_book(w)
+    if book is None:
+        return "the position book could not be read (positions_get returned None)"
+    foreign = foreign_of(book)
     if foreign:
         return f"the terminal holds {len(foreign)} position(s) that are not the Squad's (first: ticket {foreign[0].ticket})"
     return None
 
 
-def write_recon(w: Wiring, engine_paper_keys: list[str]) -> dict:
-    """A reconciliation snapshot each cycle: the broker's Squad positions against the paper ledger. The two books are allowed to
-    differ (a governed refusal leaves a paper trade with no real twin — that is the design), so the snapshot RECORDS rather than
-    halts; only a position from NOWHERE (not ours at all) alerts."""
-    mine = squad_positions(w)
-    foreign = foreign_positions(w)
+def guard_stops(w: Wiring, squad_engine, book: list | None) -> str | None:
+    """EVERY Squad position must carry a broker-side stop on the loss side. ``book`` is THE cycle's one snapshot (None = the read
+    failed, which can never count as protected). A position without a stop (removed by hand, rejected by the broker, lost in a
+    partial state) gets ONE restore attempt, DISTANCE-anchored to the real fill: the paper book gives the approved stop DISTANCE
+    (|paper entry - paper stop|) and the restored stop is that distance from the REAL entry, so a fill at a different price never
+    widens the approved risk. The restore is verified by a FRESH snapshot, where an unreadable re-read counts as NOT restored.
+    While any position stays unprotected, new entries are blocked and a critical alert stands. Returns the reason or None."""
+    if book is None:
+        why = "the position book could not be read: stop protection cannot be verified"
+        w.alerts.alert("critical", "unprotected_position", why)
+        return why
+    bad = []
+    for p in squad_of(book):
+        stop_ok = p.stop is not None and p.stop > 0 and (p.stop - p.entry) * p.side < 0
+        if stop_ok:
+            continue
+        base = p.symbol[:-len(w.cfg.suffix)] if w.cfg.suffix and p.symbol.endswith(w.cfg.suffix) else p.symbol
+        ot = squad_engine.open_trades.get(base) if squad_engine is not None else None
+        restored = False
+        if ot is not None:
+            dist = abs(float(ot.trade.entry_price) - float(ot.trade.stop_price))
+            desired = p.entry - p.side * dist                          # the approved distance from the REAL fill, loss side
+            if dist > 0:
+                try:
+                    r = w.port.modify(p.ticket, desired, p.target)
+                    if r.ok:                                           # verify by re-reading, never by trusting the call
+                        again = snapshot_book(w)
+                        now = None if again is None else next((x for x in squad_of(again) if x.ticket == p.ticket), None)
+                        restored = now is not None and now.stop is not None and now.stop > 0 \
+                            and (now.stop - now.entry) * now.side < 0
+                except Exception:                                      # noqa: BLE001 — fall through to the block below
+                    pass
+        if not restored:
+            bad.append(p.ticket)
+    if bad:
+        why = f"unprotected position(s) {bad}: no broker-side stop and it could not be restored"
+        w.alerts.alert("critical", "unprotected_position", why)
+        return why
+    return None
+
+
+def _cursor_path(w: Wiring) -> str:
+    return os.path.join(w.cfg.run_dir, "bar_cursor.json")
+
+
+def load_cursors(w: Wiring) -> dict[str, int]:
+    """Missing file: a first run, start from the latest closed bar. CORRUPT or unreadable file: refuse to start — silently
+    starting from the latest bar would skip the very outage the cursor exists to replay (Sol review, second pass); the operator
+    deletes the file deliberately when a skip is what they want."""
+    try:
+        with open(_cursor_path(w)) as fh:
+            d = json.load(fh)
+        return {k: int(v) for k, v in d.items()}
+    except FileNotFoundError:
+        return {}
+    except (OSError, ValueError, TypeError, AttributeError) as exc:
+        raise StartRefused(f"the bar cursor file ({_cursor_path(w)}) is unreadable or corrupt ({type(exc).__name__}); "
+                           "repair it, or delete it yourself to deliberately resume from the latest closed bar") from exc
+
+
+def save_cursors(w: Wiring, last_bar: dict[str, int]) -> None:
+    tmp = _cursor_path(w) + ".tmp"
+    with open(tmp, "w") as fh:
+        json.dump(last_bar, fh, sort_keys=True)
+    os.replace(tmp, _cursor_path(w))
+
+
+def write_recon(w: Wiring, engine_paper_keys: list[str], book: list | None) -> dict:
+    """A reconciliation snapshot each cycle, from THE cycle's one snapshot: the broker's Squad positions against the paper ledger.
+    The two books are allowed to differ (a governed refusal leaves a paper trade with no real twin — that is the design), so the
+    snapshot RECORDS rather than halts; only a position from NOWHERE (not ours at all) alerts. ``book`` None means the read
+    failed: the counts are empty AND flagged unverified, never silently zero."""
+    mine = squad_of(book) if book is not None else []
+    foreign = foreign_of(book) if book is not None else []
     snap = {"ts": w.clock().isoformat(),
+            "book_readable": book is not None,                        # False means the zero counts below are UNVERIFIED
+
             "broker_positions": [{"ticket": p.ticket, "symbol": p.symbol, "side": p.side, "lots": p.lots,
                                   "entry": p.entry, "stop": p.stop} for p in mine],
             "paper_open_keys": sorted(engine_paper_keys),
@@ -202,19 +288,31 @@ def _run_connected(w: Wiring, *, send_orders: bool, once: bool, sleep_fn, max_cy
     fed = warmup(w, bridge)
     heartbeat(w, "started", {"mode": "orders" if send_orders else "dry_run", "symbols": list(cfg.symbols),
                              "warmup": fed, "balance": w.mt5port.account().balance})
+    # bar cursors: persisted so a restart replays every closed bar it missed (up to CATCHUP_BARS) instead of skipping to the latest
+    saved = load_cursors(w)
     last_bar: dict[str, int] = {}
     for b in cfg.symbols:
-        bars = w.reader.closed_bars(cfg.broker_symbol(b), "H4", 1)
-        last_bar[b] = int(bars[-1].time) if bars else 0
+        if b in saved:
+            last_bar[b] = saved[b]
+        else:
+            bars = w.reader.closed_bars(cfg.broker_symbol(b), "H4", 1)
+            last_bar[b] = int(bars[-1].time) if bars else 0
     cycles = 0
     identity_failures = 0
     while True:
         cycles += 1
         try:
-            # 1. KILL: flatten the Squad's own positions and leave
+            # 1. KILL: flatten the Squad's own positions, VERIFY the book is empty via a RAW read, and leave
             if os.path.exists(cfg.kill_file):
-                closed = flatten_squad(w)
-                w.alerts.alert("critical", "kill_file", f"KILL file found: closed {len(closed)} Squad position(s), exiting")
+                closed, left, verified = flatten_squad(w)
+                if left or not verified:
+                    why = (f"{len(left)} Squad position(s) could NOT be closed (tickets {[p.ticket for p in left]})" if left
+                           else "the position book could not be READ, so an empty book cannot be verified")
+                    w.alerts.alert("critical", "kill_flatten_failed",
+                                   f"KILL: {why}; any open position keeps its broker-side stop; check the terminal by hand")
+                    heartbeat(w, "kill_exit_failed", {"closed": closed, "left": [p.ticket for p in left], "verified": verified})
+                    return 4
+                w.alerts.alert("critical", "kill_file", f"KILL file found: the Squad book is verified empty ({len(closed)} close attempt(s)); exiting")
                 heartbeat(w, "kill_exit", {"closed": closed})
                 return 0
             # 2. identity: a changed account mid-run stops the loop (fail closed, never adapt)
@@ -224,27 +322,49 @@ def _run_connected(w: Wiring, *, send_orders: bool, once: bool, sleep_fn, max_cy
                 w.alerts.alert("critical", f"cycle_{bad}", f"identity failed mid-run ({identity_failures}): {bad}")
                 heartbeat(w, "identity_failed", {"code": bad, "count": identity_failures})
                 if identity_failures >= IDENTITY_FAILURES_TO_STOP:
+                    # record what was known before dying, so a human (paged via alerts_path) sees the exposure that is now unattended
+                    try:
+                        snap = write_recon(w, list(squad.open_trades.keys()), snapshot_book(w))
+                        heartbeat(w, "identity_exit", {"open": len(snap["broker_positions"]),
+                                                       "book_readable": snap["book_readable"], "recon": w.cfg.recon_path})
+                    except Exception:                                  # noqa: BLE001 — the identity is broken; the exit code still says so
+                        heartbeat(w, "identity_exit", {"open": "unreadable"})
                     return 2
                 sleep_fn(cfg.poll_seconds)
                 continue
             identity_failures = 0
-            # 3. fresh cross rates for sizing and caps
+            # 3. ONE book snapshot for this cycle's safety decisions (an unreadable book blocks entries and skips the bar feed)
+            book = snapshot_book(w)
+            w.port.entries_blocked = guard_stops(w, squad, book)
+            if book is None:
+                heartbeat(w, "book_unreadable", {"cycle": cycles})
+                sleep_fn(cfg.poll_seconds)
+                continue
+            # 4. fresh cross rates for sizing and caps
             engine.rates = rates_from_ticks(w)
-            # 4. new closed H4 bars, oldest first across symbols
+            # 5. new closed H4 bars, oldest first across symbols (CATCHUP_BARS deep: an outage is replayed, not skipped)
             due: list[tuple[int, str, object]] = []
+            gap_alert = []
             for b in cfg.symbols:
-                bars = w.reader.closed_bars(cfg.broker_symbol(b), "H4", 3)
-                for bar in bars:
-                    if int(bar.time) > last_bar.get(b, 0):
-                        due.append((int(bar.time), b, bar))
+                bars = w.reader.closed_bars(cfg.broker_symbol(b), "H4", CATCHUP_BARS)
+                fresh = [bar for bar in bars if int(bar.time) > last_bar.get(b, 0)]
+                if len(fresh) == len(bars) and bars and last_bar.get(b, 0) > 0:
+                    gap_alert.append(b)                                # the whole window is unseen: the outage outran the window
+                due.extend((int(bar.time), b, bar) for bar in fresh)
+            if gap_alert:
+                w.alerts.alert("warn", "bar_gap", f"{gap_alert}: more than {CATCHUP_BARS} H4 bars were missed; "
+                               "the paper book resumes from the available window and may diverge")
             for t, b, bar in sorted(due, key=lambda x: (x[0], x[1])):
                 engine.on_bar_close(cfg.broker_symbol(b), "H4", bar)
                 last_bar[b] = t
-            # 5. reconcile snapshot + heartbeat
-            snap = write_recon(w, list(squad.open_trades.keys()))
+            if due:
+                save_cursors(w, last_bar)
+            # 6. reconcile snapshot + heartbeat (a fresh snapshot: the bar feed above may have opened or closed positions)
+            snap = write_recon(w, list(squad.open_trades.keys()), snapshot_book(w))
             acct = w.mt5port.account()
             heartbeat(w, "cycle", {"cycle": cycles, "equity": acct.equity, "bars_fed": len(due),
                                    "open": len(snap["broker_positions"]), "paper_open": len(snap["paper_open_keys"]),
+                                   "entries_blocked": w.port.entries_blocked,
                                    "refusals": w.port.refusals[-5:],
                                    "would_send": len(w.dry.would_send) if w.dry else None})
             w.port.refusals.clear()

@@ -64,13 +64,12 @@ def synth_next_bar(bar: PlatBar, timeframe: Timeframe = Timeframe.H4, tf_seconds
 
 
 def _trade_levels(ot) -> tuple[float, float, float | None]:
-    """(entry, stop, take_profit) of an open paper trade, from the production Trade it wraps."""
+    """(entry, stop, take_profit) of an open paper trade, from the production Trade it wraps. The production field is
+    ``tp_price`` (agent/types.py Trade); the paper broker sets it to the first ladder rung. A zero or missing target is None."""
     t = ot.trade
     entry = float(t.entry_price)
     stop = float(t.stop_price)
-    tp = getattr(t, "take_profit", None)
-    if tp is None:
-        tp = getattr(t, "take_profit_price", None)
+    tp = getattr(t, "tp_price", None)
     return entry, stop, (float(tp) if tp else None)
 
 
