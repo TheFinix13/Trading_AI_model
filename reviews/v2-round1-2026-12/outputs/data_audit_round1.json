@@ -1,0 +1,85 @@
+{
+ "written": "2026-12-02",
+ "end_exclusive": "2025-01-01",
+ "bound_limit": 0.1,
+ "rows": {
+  "EURUSD": {
+   "file": "multi-pair-trading-agent/data/parquet/EURUSD_H1.parquet",
+   "sha256": "4fe9d68f0b235bea67730c66bf2152bcd1ea29eb7397e5250eef8555251b7859",
+   "verdict": "TRUSTED-WITH-CAVEAT",
+   "caveat": {
+    "usable_from": null,
+    "usable_to": null,
+    "clip_from": "2026-08-04",
+    "drop_flat_zero_volume": true,
+    "drop_zero_volume": true,
+    "drop_off_grid": false,
+    "known_discontinuities": [],
+    "feed_mismatch_with_dukascopy": false
+   },
+   "bars_used": 62408,
+   "span": [
+    "2015-01-01 22:00:00+00:00",
+    "2024-12-31 22:00:00+00:00"
+   ],
+   "days_with_range": 2602,
+   "median_asian_range": 0.0025199999999998557,
+   "spread_entry_0709": 8e-05,
+   "spread_exit_20": 8e-05,
+   "spread_bound_R": 0.0635,
+   "in_universe": true
+  },
+  "GBPUSD": {
+   "file": "finance-research-experiments/data/merged_2026-12-02/parquet/GBPUSD_H1.parquet",
+   "sha256": "239dd2fbfbe611283e652437921f18557e74c75da593b231710ddf53736cf850",
+   "verdict": "TRUSTED-WITH-CAVEAT",
+   "caveat": {
+    "usable_from": null,
+    "usable_to": null,
+    "clip_from": "2026-08-04",
+    "drop_flat_zero_volume": false,
+    "drop_zero_volume": false,
+    "drop_off_grid": false,
+    "known_discontinuities": [],
+    "feed_mismatch_with_dukascopy": false
+   },
+   "bars_used": 62334,
+   "span": [
+    "2015-01-01 22:00:00+00:00",
+    "2024-12-31 21:00:00+00:00"
+   ],
+   "days_with_range": 2601,
+   "median_asian_range": 0.0033199999999999896,
+   "spread_entry_0709": 8e-05,
+   "spread_exit_20": 8e-05,
+   "spread_bound_R": 0.0482,
+   "in_universe": true
+  },
+  "XAUUSD": {
+   "file": "finance-research-experiments/data/mt5_squad_2026-12-02/parquet/XAUUSD_H1.parquet",
+   "sha256": "fb327f26c5edbda7f22e2bafae226fcd75331850834d2c3e354363334cbf883f",
+   "verdict": "TRUSTED-WITH-CAVEAT",
+   "caveat": {
+    "usable_from": "2017-02-27",
+    "usable_to": null,
+    "clip_from": "2026-08-04",
+    "drop_flat_zero_volume": false,
+    "drop_zero_volume": false,
+    "drop_off_grid": false,
+    "known_discontinuities": [],
+    "feed_mismatch_with_dukascopy": false
+   },
+   "bars_used": 46335,
+   "span": [
+    "2017-03-01 00:00:00+00:00",
+    "2024-12-31 21:00:00+00:00"
+   ],
+   "days_with_range": 2017,
+   "median_asian_range": 7.678000000000111,
+   "spread_entry_0709": 0.2,
+   "spread_exit_20": 0.2,
+   "spread_bound_R": 0.0521,
+   "in_universe": true
+  }
+ }
+}
