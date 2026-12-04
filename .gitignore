@@ -95,3 +95,9 @@ platform.toml
 
 # Two-agent review working files (kept local per review protocol)
 .agent-reviews/
+
+# Vendor price data and anything that carries vendor chart prices stays on disk only (Dukascopy and Exness terms unverified).
+*.parquet
+*.npz
+/reviews/*/outputs/trades_*.csv
+/reviews/*/ledger/trials_returns/
